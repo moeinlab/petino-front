@@ -1,0 +1,2 @@
+import { useState } from "react";
+export function usePagination(initialPage = 1) { const [page, setPage] = useState(initialPage); const [limit, setLimit] = useState(12); return { page, limit, setPage, setLimit, reset: () => setPage(1) }; }

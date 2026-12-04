@@ -1,0 +1,1 @@
+export const validators = { username: (v: string) => /^[a-zA-Z0-9_]{3,30}$/.test(v), password: (v: string) => v.length >= 8, email: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), fullName: (v: string) => v.trim().length >= 2 };

@@ -1,0 +1,5 @@
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+type ToastType = "success" | "error" | "info"; type ToastItem = { id: number; message: string; type: ToastType };
+const ToastContext = createContext<{ show: (message: string, type?: ToastType) => void }>({ show: () => {} });
+export function ToastProvider({ children }: { children: ReactNode }) { const [items, setItems] = useState<ToastItem[]>([]); const show = useCallback((message: string, type: ToastType = "info") => { const id = Date.now(); setItems(s => [...s, { id, message, type }]); window.setTimeout(() => setItems(s => s.filter(x => x.id !== id)), 3500); }, []); return <ToastContext.Provider value={{ show }}>{children}<div className="fixed bottom-5 left-5 z-[100] flex w-[min(360px,calc(100%-40px))] flex-col gap-2">{items.map(t => <div key={t.id} className={`rounded-2xl px-4 py-3 text-sm text-white shadow-lg ${t.type === "success" ? "bg-emerald-700" : t.type === "error" ? "bg-rose-600" : "bg-slate-800"}`}>{t.message}</div>)}</div></ToastContext.Provider>; }
+export function useToast() { return useContext(ToastContext); }

@@ -1,0 +1,55 @@
+import { api } from "./client";
+import type {
+  BlockedSlot,
+  CenterAdminCenter,
+  CenterAdminService,
+  CreateBlockedSlotRequest,
+  CreateCenterRequest,
+  CreateServiceRequest,
+  ItemsResponse,
+  Paginated,
+  Reservation,
+  ReservationStatus,
+  UpdateCenterRequest,
+  UpdateServiceRequest,
+  WorkingHour,
+} from "../types";
+
+export interface CenterAdminReservationParams {
+  status?: ReservationStatus;
+  date_from?: string;
+  date_to?: string;
+  page?: number;
+  limit?: number;
+}
+
+export const centerAdminApi = {
+  center: () => api.get<CenterAdminCenter>("/center-admin/center"),
+  createCenter: (data: CreateCenterRequest) => api.post<CenterAdminCenter>("/center-admin/center", data),
+  updateCenter: (data: UpdateCenterRequest) => api.patch<CenterAdminCenter>("/center-admin/center", data),
+  submit: () => api.post<{ status: "pending_review" }>("/center-admin/center/submit"),
+  uploadDocument: (file: File, doc_type: string) => {
+    const body = new FormData();
+    body.append("file", file);
+    body.append("doc_type", doc_type);
+    return api.post<{ id: number; doc_type: string; file_url: string; uploaded_at: string }>(
+      "/center-admin/center/documents",
+      body,
+      { headers: { "Content-Type": "multipart/form-data" } },
+    );
+  },
+  workingHours: () => api.get<ItemsResponse<WorkingHour>>("/center-admin/working-hours"),
+  updateWorkingHours: (items: WorkingHour[]) =>
+    api.put<ItemsResponse<WorkingHour>>("/center-admin/working-hours", { items }),
+  services: () => api.get<ItemsResponse<CenterAdminService>>("/center-admin/services"),
+  createService: (data: CreateServiceRequest) => api.post<CenterAdminService>("/center-admin/services", data),
+  updateService: (id: number, data: UpdateServiceRequest) =>
+    api.patch<CenterAdminService>(`/center-admin/services/${id}`, data),
+  deleteService: (id: number) => api.delete<void>(`/center-admin/services/${id}`),
+  blockedSlots: () => api.get<ItemsResponse<BlockedSlot>>("/center-admin/blocked-slots"),
+  createBlockedSlot: (data: CreateBlockedSlotRequest) =>
+    api.post<BlockedSlot>("/center-admin/blocked-slots", data),
+  deleteBlockedSlot: (id: number) => api.delete<void>(`/center-admin/blocked-slots/${id}`),
+  reservations: (params: CenterAdminReservationParams = {}) =>
+    api.get<Paginated<Reservation>>("/center-admin/reservations", { params }),
+};
