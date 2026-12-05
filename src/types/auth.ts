@@ -56,6 +56,8 @@ export interface AdminUser {
   role: UserRole;
   is_active: boolean;
   created_at: string;
+  phone?: string | null;
+  center_type?: CenterType | null;
 }
 
 export interface ToggleUserActiveResponse {

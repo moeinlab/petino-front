@@ -3,6 +3,8 @@ import type {
   BlockedSlot,
   CenterAdminCenter,
   CenterAdminService,
+  CenterAdminReservation,
+  CenterAdminReservationPage,
   CreateBlockedSlotRequest,
   CreateCenterRequest,
   CreateServiceRequest,
@@ -50,6 +52,11 @@ export const centerAdminApi = {
   createBlockedSlot: (data: CreateBlockedSlotRequest) =>
     api.post<BlockedSlot>("/center-admin/blocked-slots", data),
   deleteBlockedSlot: (id: number) => api.delete<void>(`/center-admin/blocked-slots/${id}`),
+  // Legacy typed alias retained for existing Phase 1 consumers.
   reservations: (params: CenterAdminReservationParams = {}) =>
     api.get<Paginated<Reservation>>("/center-admin/reservations", { params }),
+  getReservations: (params: CenterAdminReservationParams = {}) =>
+    api.get<CenterAdminReservationPage>("/center-admin/reservations", { params }),
+  getReservationById: (id: number) =>
+    api.get<CenterAdminReservation>(`/center-admin/reservations/${id}`),
 };
