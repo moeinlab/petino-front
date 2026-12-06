@@ -14,8 +14,8 @@ export const centersApi = {
   cities: () => api.get<{ cities: string[] }>("/centers/cities"),
   get: (id: number) => api.get<CenterDetail>(`/centers/${id}`),
   services: (id: number) => api.get<ItemsResponse<PublicService>>(`/centers/${id}/services`),
-  availability: (id: number, serviceId: number, date: string) =>
+  availability: (id: number, serviceId: number, params: { date?: string; start_date?: string; end_date?: string } = {}) =>
     api.get<AvailabilityResponse>(`/centers/${id}/availability`, {
-      params: { service_id: serviceId, date },
+      params: { service_id: serviceId, ...params },
     }),
 };

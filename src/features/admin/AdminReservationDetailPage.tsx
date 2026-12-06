@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { adminApi } from "../../api/admin";
 import { Badge, Button, Card, EmptyState, SectionTitle } from "../../components/ui";
-import { formatDateTime, formatPrice } from "../../lib/formatters";
+import { formatDate, formatDateTime, formatPrice } from "../../lib/formatters";
 
 function asObject(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
@@ -44,8 +44,9 @@ export default function AdminReservationDetailPage() {
         <div className="text-left"><p className="text-xs text-slate-400">مبلغ کل</p><p className="mt-1 text-xl font-black text-emerald-700">{formatPrice(reservation.total_price)}</p></div>
       </div>
       <div className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div><p className="text-xs text-slate-400">زمان شروع</p><p className="mt-1 text-sm">{formatDateTime(reservation.slot_start)}</p></div>
-        <div><p className="text-xs text-slate-400">زمان پایان</p><p className="mt-1 text-sm">{formatDateTime(reservation.slot_end)}</p></div>
+        <div><p className="text-xs text-slate-400">نوع پرداخت</p><p className="mt-1 text-sm">{reservation.payment_type === "full" ? "پرداخت کامل" : "پیش‌پرداخت"}</p></div>
+        <div><p className="text-xs text-slate-400">{reservation.start_date ? "تاریخ ورود" : "زمان شروع"}</p><p className="mt-1 text-sm">{reservation.start_date ? formatDate(reservation.start_date) : reservation.slot_start ? formatDateTime(reservation.slot_start) : "—"}</p></div>
+        <div><p className="text-xs text-slate-400">{reservation.end_date ? "تاریخ خروج" : "زمان پایان"}</p><p className="mt-1 text-sm">{reservation.end_date ? formatDate(reservation.end_date) : reservation.slot_end ? formatDateTime(reservation.slot_end) : "—"}</p></div>
         <div><p className="text-xs text-slate-400">پیش‌پرداخت</p><p className="mt-1 text-sm">{formatPrice(reservation.prepayment_amount)}</p></div>
         <div><p className="text-xs text-slate-400">مبلغ پرداخت‌شده</p><p className="mt-1 text-sm">{reservation.paid_amount === null ? "—" : formatPrice(reservation.paid_amount)}</p></div>
         <div><p className="text-xs text-slate-400">تاریخ ثبت</p><p className="mt-1 text-sm">{formatDateTime(reservation.created_at)}</p></div>

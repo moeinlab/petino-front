@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { reservationsApi } from "../../api/reservations";
 import { Badge, Button, Card, EmptyState, SectionTitle, Pagination } from "../../components/ui";
-import { formatDateTime, formatPrice } from "../../lib/formatters";
+import { formatDate, formatDateTime, formatPrice } from "../../lib/formatters";
 import type { ReservationStatus } from "../../types";
 import { useToast } from "../../hooks/useToast";
 
@@ -32,7 +32,7 @@ export default function MyReservationsPage() {
     {query.isLoading ? <p>در حال بارگذاری...</p> : query.isError ? <EmptyState title="دریافت رزروها ممکن نشد" description="اتصال سرور را بررسی کن." />
       : !items.length ? <EmptyState title="هنوز رزروی نداری" description="از بین مراکز خدماتی، نوبت مناسب رو انتخاب کن." />
         : <div className="space-y-4">{items.map((reservation) => <Card key={reservation.id}>
-          <div className="flex flex-wrap items-start justify-between gap-4"><div><div className="font-bold">{reservation.center.name}</div><p className="mt-1 text-sm text-slate-500">{reservation.service.name} · {reservation.pet.name}</p><p className="mt-3 text-sm">{formatDateTime(reservation.slot_start)}</p></div>
+          <div className="flex flex-wrap items-start justify-between gap-4"><div><div className="font-bold">{reservation.center.name}</div><p className="mt-1 text-sm text-slate-500">{reservation.service.name} · {reservation.pet.name}</p><p className="mt-3 text-sm">{reservation.start_date && reservation.end_date ? `${formatDate(reservation.start_date)} تا ${formatDate(reservation.end_date)}` : reservation.slot_start ? formatDateTime(reservation.slot_start) : "—"}</p><p className="mt-1 text-xs text-slate-500">{reservation.payment_type === "full" ? "پرداخت کامل" : "پیش‌پرداخت"}</p></div>
             <div className="text-left"><Badge tone={tones[reservation.status]}>{labels[reservation.status]}</Badge><p className="mt-3 font-bold text-emerald-700">{formatPrice(reservation.total_price)}</p></div>
           </div>
           <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">{reservation.status === "pending_payment" && <Link to={`/reservations/${reservation.id}/pay`}><Button size="sm">پرداخت</Button></Link>}{(reservation.status === "pending_payment" || reservation.status === "confirmed") && <Button size="sm" variant="danger" onClick={() => cancel(reservation.id)}>لغو رزرو</Button>}</div>

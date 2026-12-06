@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminApi } from "../../api/admin";
 import type { AdminPetCreate, AdminPetPatch, PetGender, PetSpecies } from "../../types";
 import { Button, Card, Input, Select, SectionTitle, Textarea } from "../../components/ui";
+import { JalaliDatePicker } from "../../components/ui/JalaliDatePicker";
 import { useToast } from "../../hooks/useToast";
 
 export default function AdminPetFormPage() {
@@ -26,7 +27,7 @@ export default function AdminPetFormPage() {
       <Select label="گونه" value={form.species} onChange={e => set("species", e.target.value)}><option value="dog">سگ</option><option value="cat">گربه</option><option value="bird">پرنده</option><option value="rabbit">خرگوش</option><option value="other">سایر</option></Select>
       <Select label="جنسیت" value={form.gender} onChange={e => set("gender", e.target.value)}><option value="male">نر</option><option value="female">ماده</option></Select>
       <Input label="نژاد" maxLength={100} value={form.breed} onChange={e => set("breed", e.target.value)} />
-      <Input label="تاریخ تولد" type="date" value={form.birth_date} onChange={e => set("birth_date", e.target.value)} />
+      <JalaliDatePicker label="تاریخ تولد" value={form.birth_date} onChange={value => set("birth_date", value)} />
       <Input label="وزن (کیلوگرم)" type="number" min="0.01" max="199.99" step="0.01" value={form.weight_kg} onChange={e => set("weight_kg", e.target.value)} />
       <div className="sm:col-span-2"><Input label="آدرس تصویر (اختیاری)" type="url" maxLength={500} value={form.photo_url} onChange={e => set("photo_url", e.target.value)} /></div>
       <div className="sm:col-span-2"><Textarea label="توضیحات" rows={4} value={form.notes} onChange={e => set("notes", e.target.value)} /></div>

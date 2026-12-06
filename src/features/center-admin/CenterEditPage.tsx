@@ -26,7 +26,7 @@ export default function CenterEditPage() {
     <Card className="max-w-3xl">
       {query.data?.rejection_reason && <div className="mb-5 rounded-xl bg-rose-50 p-4 text-sm leading-7 text-rose-700">دلیل رد درخواست: {query.data.rejection_reason}</div>}
       <form className="grid gap-4 sm:grid-cols-2" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
-        <Select label="نوع مرکز" value={form.type} disabled={!canEdit} onChange={e => set("type", e.target.value as CenterType)}><option value="vet">کلینیک دامپزشکی</option><option value="grooming">آرایش و پیرایش حیوانات</option></Select>
+        <Select label="نوع مرکز" value={form.type} disabled={!canEdit} onChange={e => set("type", e.target.value as CenterType)}><option value="vet">کلینیک دامپزشکی</option><option value="grooming">آرایش و پیرایش حیوانات</option><option value="boarding">اقامت حیوانات</option><option value="daycare">نگهداری روزانه</option></Select>
         <Input label="نام مرکز" required value={form.name} disabled={!canEdit} onChange={e => set("name", e.target.value)} />
         <Input label="شماره تماس" required value={form.phone} disabled={!canEdit} onChange={e => set("phone", e.target.value)} />
         <Input label="شهر" required value={form.city} disabled={!canEdit} onChange={e => set("city", e.target.value)} />

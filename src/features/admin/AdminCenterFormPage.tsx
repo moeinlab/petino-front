@@ -95,6 +95,8 @@ export default function AdminCenterFormPage() {
           <Select label="نوع مرکز" value={form.type} onChange={(event) => set("type", event.target.value)}>
             <option value="vet">دامپزشکی</option>
             <option value="grooming">آرایشگاه حیوانات</option>
+            <option value="boarding">اقامت حیوانات</option>
+            <option value="daycare">نگهداری روزانه</option>
           </Select>
           <Input label="شماره تماس" required maxLength={40} value={form.phone} onChange={(event) => set("phone", event.target.value)} />
           <Input label="شهر" required maxLength={100} value={form.city} onChange={(event) => set("city", event.target.value)} />

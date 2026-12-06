@@ -2,6 +2,7 @@ import type { CenterType, UserRole } from "./auth";
 import type { PetGender, PetSpecies } from "./pet";
 import type { PaymentMethod } from "./center";
 import type { Paginated } from "./common";
+import type { PaymentType } from "./reservation";
 
 export interface AdminOwner {
   id: number;
@@ -65,8 +66,9 @@ export interface AdminService {
   name: string;
   description: string;
   price: number;
-  duration_minutes: number;
-  capacity_per_slot: number;
+  duration_minutes: number | null;
+  capacity_per_slot: number | null;
+  daily_capacity?: number | null;
   payment_methods: PaymentMethod[];
   acceptance_conditions: string;
   is_active: boolean;
@@ -80,8 +82,9 @@ export interface AdminServiceCreate {
   name: string;
   description: string;
   price: number;
-  duration_minutes: number;
-  capacity_per_slot?: number;
+  duration_minutes?: number | null;
+  capacity_per_slot?: number | null;
+  daily_capacity?: number | null;
   payment_methods: PaymentMethod[];
   acceptance_conditions?: string;
 }
@@ -192,11 +195,14 @@ export type AdminReservation = Record<string, unknown>;
 export interface AdminReservationDetail {
   id: number;
   status: string;
-  slot_start: string;
-  slot_end: string;
+  slot_start?: string | null;
+  slot_end?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
   total_price: number;
   prepayment_amount: number;
   paid_amount: number | null;
+  payment_type: PaymentType;
   created_at: string;
   center: Record<string, unknown>;
   service: Record<string, unknown>;
@@ -226,11 +232,14 @@ export type AdminReservationPage = Paginated<AdminReservation>;
 export interface CenterAdminReservation {
   id: number;
   status: string;
-  slot_start: string;
-  slot_end: string;
+  slot_start?: string | null;
+  slot_end?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
   total_price: number;
   prepayment_amount: number;
   paid_amount: number | null;
+  payment_type: PaymentType;
   created_at: string;
   service: Record<string, unknown>;
   pet: {

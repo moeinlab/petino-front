@@ -15,6 +15,12 @@ import type {
   UpdateCenterRequest,
   UpdateServiceRequest,
   WorkingHour,
+  DailyCapacity,
+  DailyCapacityCreate,
+  DailyCapacityPatch,
+  DailyCapacityBulk,
+  DailyCapacityBulkResponse,
+  DailyCapacityPage,
 } from "../types";
 
 export interface CenterAdminReservationParams {
@@ -59,4 +65,14 @@ export const centerAdminApi = {
     api.get<CenterAdminReservationPage>("/center-admin/reservations", { params }),
   getReservationById: (id: number) =>
     api.get<CenterAdminReservation>(`/center-admin/reservations/${id}`),
+  dailyCapacities: (params: { service_id: number; date_from: string; date_to: string; page?: number; limit?: number }) =>
+    api.get<DailyCapacityPage>("/center-admin/daily-capacities", { params }),
+  createDailyCapacity: (data: DailyCapacityCreate) =>
+    api.post<DailyCapacity>("/center-admin/daily-capacities", data),
+  bulkDailyCapacities: (data: DailyCapacityBulk) =>
+    api.post<DailyCapacityBulkResponse>("/center-admin/daily-capacities/bulk", data),
+  updateDailyCapacity: (id: number, data: DailyCapacityPatch) =>
+    api.patch<DailyCapacity>(`/center-admin/daily-capacities/${id}`, data),
+  deleteDailyCapacity: (id: number) =>
+    api.delete<void>(`/center-admin/daily-capacities/${id}`),
 };

@@ -4,6 +4,7 @@ import type {
   CreateReservationRequest,
   Paginated,
   PayReservationResponse,
+  PaymentType,
   Reservation,
   ReservationStatus,
   VerifyPaymentRequest,
@@ -20,7 +21,7 @@ export const reservationsApi = {
   list: (params: ReservationListParams = {}) => api.get<Paginated<Reservation>>("/reservations", { params }),
   get: (id: number) => api.get<Reservation>(`/reservations/${id}`),
   create: (data: CreateReservationRequest) => api.post<Reservation>("/reservations", data),
-  pay: (id: number) => api.post<PayReservationResponse>(`/reservations/${id}/pay`),
+  pay: (id: number, payment_type: PaymentType) => api.post<PayReservationResponse>(`/reservations/${id}/pay`, { payment_type }),
   verify: (id: number, data: VerifyPaymentRequest) =>
     api.post<VerifyPaymentResponse>(`/reservations/${id}/verify-payment`, data),
   cancel: (id: number, reason?: string) =>

@@ -25,7 +25,7 @@ export default function AdminUserFormPage() {
       <Input label="ایمیل" type="email" required value={form.email} onChange={e => set("email", e.target.value)} />
       <Input label="شماره تماس" type="tel" maxLength={20} value={form.phone} onChange={e => set("phone", e.target.value)} />
       <Select label="نقش کاربر" value={form.role} onChange={e => { set("role", e.target.value); if (e.target.value !== "center_admin") set("center_type", ""); }}><option value="pet_owner">صاحب حیوان</option><option value="center_admin">مدیر مرکز</option><option value="system_admin">مدیر سیستم</option></Select>
-      {form.role === "center_admin" && <Select label="نوع مرکز" value={form.center_type} onChange={e => set("center_type", e.target.value)}><option value="">انتخاب نوع مرکز</option><option value="vet">دامپزشکی</option><option value="grooming">آرایش و پیرایش</option></Select>}
+      {form.role === "center_admin" && <Select label="نوع مرکز" value={form.center_type} onChange={e => set("center_type", e.target.value)}><option value="">انتخاب نوع مرکز</option><option value="vet">دامپزشکی</option><option value="grooming">آرایش و پیرایش</option><option value="boarding">اقامت</option><option value="daycare">نگهداری روزانه</option></Select>}
       {!userId && <div className="sm:col-span-2"><Input label="رمز عبور اولیه" type="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={e => set("password", e.target.value)} hint="حداقل ۸ کاراکتر" /></div>}
       <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" loading={save.isPending}>{userId ? "ذخیره تغییرات" : "ایجاد کاربر"}</Button><Button type="button" variant="ghost" onClick={() => nav(-1)}>انصراف</Button></div>
     </form></Card>

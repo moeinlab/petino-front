@@ -51,6 +51,8 @@ export default function RegisterPage() {
             <Select label="نوع مرکز" value={centerType} onChange={(e) => setCenterType(e.target.value as CenterType)}>
               <option value="vet">دامپزشکی</option>
               <option value="grooming">آرایشگاه حیوانات</option>
+              <option value="boarding">اقامت حیوانات</option>
+              <option value="daycare">نگهداری روزانه</option>
             </Select>
           )}
           <Button loading={busy} type="submit" className="w-full">ایجاد حساب</Button>

@@ -1,3 +1,5 @@
+export type PaymentType = "full" | "prepayment";
+
 export type ReservationStatus =
   | "pending_payment"
   | "confirmed"
@@ -29,11 +31,14 @@ export interface Reservation {
   center: ReservationCenter;
   service: ReservationService;
   pet: ReservationPet;
-  slot_start: string;
-  slot_end: string;
+  slot_start?: string | null;
+  slot_end?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
   total_price: number;
   prepayment_amount: number;
   paid_amount: number | null;
+  payment_type: PaymentType;
   hold_expires_at: string | null;
   cancel_reason: string | null;
   created_at: string;
@@ -42,7 +47,9 @@ export interface Reservation {
 export interface CreateReservationRequest {
   service_id: number;
   pet_id: number;
-  slot_start: string;
+  slot_start?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
 }
 
 export interface VerifyPaymentRequest {

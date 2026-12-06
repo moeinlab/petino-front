@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { adminApi } from "../../api/admin";
 import { Badge, Button, Card, EmptyState, Input, Pagination, SectionTitle, Select } from "../../components/ui";
-import { formatDateTime, formatPrice } from "../../lib/formatters";
+import { formatDate, formatDateTime, formatPrice } from "../../lib/formatters";
+import { JalaliDatePicker } from "../../components/ui/JalaliDatePicker";
 
 const LIMIT = 12;
 const statusOptions = [
@@ -69,8 +70,8 @@ export default function AdminReservationsListPage() {
           <option value="">همه وضعیت‌ها</option>{statusOptions.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
         </Select>
         <Input label="وضعیت پرداخت (مقدار API)" placeholder="در صورت نیاز وارد کن" value={paymentStatus} onChange={(e) => { setPaymentStatus(e.target.value); resetPage(); }} />
-        <Input label="از تاریخ" type="date" value={dateFrom} onChange={(e) => { setDateFrom(e.target.value); resetPage(); }} />
-        <Input label="تا تاریخ" type="date" value={dateTo} onChange={(e) => { setDateTo(e.target.value); resetPage(); }} />
+        <JalaliDatePicker label="از تاریخ" value={dateFrom} onChange={(value) => { setDateFrom(value); resetPage(); }} />
+        <JalaliDatePicker label="تا تاریخ" value={dateTo} min={dateFrom || undefined} onChange={(value) => { setDateTo(value); resetPage(); }} />
         <Input label="شناسه مرکز" type="number" min="1" value={centerId} onChange={(e) => { setCenterId(e.target.value); resetPage(); }} />
         <Input label="شناسه صاحب حیوان" type="number" min="1" value={userId} onChange={(e) => { setUserId(e.target.value); resetPage(); }} />
         <Input label="شناسه حیوان" type="number" min="1" value={petId} onChange={(e) => { setPetId(e.target.value); resetPage(); }} />
@@ -99,7 +100,8 @@ export default function AdminReservationsListPage() {
                   <div className="flex flex-wrap items-center gap-2"><b className="text-slate-800">رزرو {id ? `#${id}` : ""}</b><Badge tone={statusTone(currentStatus)}>{statusNames[currentStatus] ?? currentStatus}</Badge></div>
                   <p className="mt-2 text-sm text-slate-600">{textValue(pet.name, "حیوان نامشخص")} · {textValue(service.name, "خدمت نامشخص")}</p>
                   <p className="mt-1 text-xs text-slate-500">مرکز: {textValue(center.name)} · صاحب حیوان: {textValue(owner.full_name)}</p>
-                  {typeof row.slot_start === "string" && <p className="mt-2 text-xs text-slate-500">{formatDateTime(row.slot_start)}{typeof row.slot_end === "string" ? ` تا ${formatDateTime(row.slot_end)}` : ""}</p>}
+                  <p className="mt-1 text-xs text-slate-500">{row.payment_type === "full" ? "پرداخت کامل" : row.payment_type === "prepayment" ? "پیش‌پرداخت" : "—"}</p>
+                  {typeof row.start_date === "string" && typeof row.end_date === "string" ? <p className="mt-2 text-xs text-slate-500">{formatDate(row.start_date)} تا {formatDate(row.end_date)}</p> : typeof row.slot_start === "string" && <p className="mt-2 text-xs text-slate-500">{formatDateTime(row.slot_start)}{typeof row.slot_end === "string" ? ` تا ${formatDateTime(row.slot_end)}` : ""}</p>}
                 </div>
                 <div className="flex items-center gap-3">
                   <p className="text-sm font-bold text-emerald-700">{typeof row.total_price === "number" ? formatPrice(row.total_price) : "—"}</p>

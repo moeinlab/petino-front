@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { centersApi } from "../../api/centers";
 import { Badge, Button, Card, EmptyState } from "../../components/ui";
-import { formatPrice } from "../../lib/formatters";
+import { centerTypeIcon, centerTypeLabel, formatPrice } from "../../lib/formatters";
 
 export default function CenterDetailPage() {
   const id = Number(useParams().id);
@@ -15,8 +15,8 @@ export default function CenterDetailPage() {
     <Link to="/centers" className="text-sm font-semibold text-emerald-700">← بازگشت به مراکز</Link>
     <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
       <Card>
-        <div className="mb-5 flex h-48 items-center justify-center rounded-2xl bg-emerald-50 text-7xl">{c.type === "vet" ? "🩺" : "✂️"}</div>
-        <Badge>{c.type === "vet" ? "مرکز دامپزشکی" : "آرایشگاه حیوانات"}</Badge>
+        <div className="mb-5 flex h-48 items-center justify-center rounded-2xl bg-emerald-50 text-7xl">{centerTypeIcon(c.type)}</div>
+        <Badge>{centerTypeLabel(c.type)}</Badge>
         <h1 className="mt-3 text-3xl font-black">{c.name}</h1>
         <p className="mt-3 leading-8 text-slate-500">{c.description}</p>
         <div className="mt-6 space-y-2 text-sm text-slate-600"><p>📍 {c.address_text}، {c.city}</p><p>☎ {c.phone}</p>
@@ -30,8 +30,8 @@ export default function CenterDetailPage() {
         {services.isLoading ? <p className="text-sm text-slate-500">در حال دریافت خدمات...</p>
           : services.isError ? <p className="text-sm text-rose-600">دریافت خدمات با خطا مواجه شد.</p>
             : services.data?.items.length ? <div className="space-y-3">{services.data.items.map((service) => <div key={service.id} className="rounded-xl border border-slate-100 p-4">
-              <div className="font-bold">{service.name}</div><p className="mt-1 text-xs text-slate-500">{service.duration_minutes} دقیقه</p>
-              <div className="mt-3 flex items-center justify-between"><b className="text-emerald-700">{formatPrice(service.price)}</b><Link to={`/reservations/new?center=${id}&service=${service.id}`}><Button size="sm">رزرو نوبت</Button></Link></div>
+              <div className="font-bold">{service.name}</div><p className="mt-1 text-xs text-slate-500">{c.type === "boarding" ? `ظرفیت روزانه: ${service.daily_capacity ?? "—"}` : `${service.duration_minutes ?? "—"} دقیقه`}</p>
+              <div className="mt-3 flex items-center justify-between"><b className="text-emerald-700">{formatPrice(service.price)}{c.type === "boarding" ? " / روز" : ""}</b><Link to={`/reservations/new?center=${id}&service=${service.id}`}><Button size="sm">{c.type === "boarding" ? "رزرو اقامت" : c.type === "daycare" ? "رزرو نگهداری" : "رزرو نوبت"}</Button></Link></div>
             </div>)}</div> : <p className="text-sm text-slate-500">هنوز خدمتی برای این مرکز ثبت نشده.</p>}
       </Card>
     </div>

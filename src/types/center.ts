@@ -63,8 +63,9 @@ export interface PublicService {
   name: string;
   description: string;
   price: number;
-  duration_minutes: number;
-  capacity_per_slot: number;
+  duration_minutes: number | null;
+  capacity_per_slot: number | null;
+  daily_capacity: number | null;
   payment_methods: PaymentMethod[];
 }
 
@@ -79,9 +80,20 @@ export interface AvailabilitySlot {
   is_available: boolean;
 }
 
-export interface AvailabilityResponse {
+export interface DailyCapacityAvailability {
   date: string;
+  capacity: number;
+  reserved_count: number;
+  is_available: boolean;
+}
+
+export interface AvailabilityResponse {
+  date?: string | null;
   slots: AvailabilitySlot[];
+  start_date?: string | null;
+  end_date?: string | null;
+  is_available?: boolean | null;
+  daily_capacities?: DailyCapacityAvailability[];
 }
 
 export interface CreateCenterRequest {
@@ -99,8 +111,9 @@ export interface CreateServiceRequest {
   name: string;
   description: string;
   price: number;
-  duration_minutes: number;
-  capacity_per_slot: number;
+  duration_minutes?: number | null;
+  capacity_per_slot?: number | null;
+  daily_capacity?: number | null;
   payment_methods: PaymentMethod[];
   acceptance_conditions: string;
 }

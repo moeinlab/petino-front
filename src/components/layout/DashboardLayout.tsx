@@ -34,7 +34,10 @@ export default function DashboardLayout() {
     { to: "/dashboard/admin-reservations", label: "مدیریت رزروها", icon: "▣" },
     { to: "/dashboard/notifications", label: "اعلان‌ها", icon: "♢" },
   ];
-  const links = user?.role === "system_admin" ? admin : user?.role === "center_admin" ? center : owner;
+  const centerLinks = user?.center_type === "boarding"
+    ? [...center.slice(0, 4), { to: "/dashboard/daily-capacities", label: "ظرفیت روزانه", icon: "▦" }, ...center.slice(4)]
+    : center;
+  const links = user?.role === "system_admin" ? admin : user?.role === "center_admin" ? centerLinks : owner;
   return <div className="min-h-screen bg-[#f7f8f5] md:flex">
     <aside className="hidden w-64 shrink-0 border-l border-slate-100 bg-white p-5 md:flex md:flex-col">
       <button onClick={() => nav("/")} className="mb-10 flex items-center gap-2 text-right"><span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-700 text-white">🐾</span><b className="text-xl">پتینو</b></button>

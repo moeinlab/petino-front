@@ -1,5 +1,5 @@
 export type UserRole = "pet_owner" | "center_admin" | "system_admin";
-export type CenterType = "vet" | "grooming";
+export type CenterType = "vet" | "grooming" | "boarding" | "daycare";
 
 export interface User {
   id: number;

@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { centerAdminApi } from "../../api/center-admin";
 import type { ReservationStatus } from "../../types";
 import { Card, SectionTitle, EmptyState, Pagination, Select, Input, Button, Badge } from "../../components/ui";
-import { formatDateTime, formatPrice } from "../../lib/formatters";
+import { formatDate, formatDateTime, formatPrice } from "../../lib/formatters";
+import { JalaliDatePicker } from "../../components/ui/JalaliDatePicker";
 
 const PAGE_LIMIT = 12;
 const statuses: { value: string; label: string }[] = [
@@ -36,8 +37,8 @@ export default function CenterReservationsPage() {
     <SectionTitle title="رزروهای مرکز" description="رزروهای مشتریان را بر اساس وضعیت و بازه زمانی فیلتر کن." />
     <Card className="mb-5"><div className="grid gap-3 sm:grid-cols-4">
       <Select label="وضعیت" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>{statuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</Select>
-      <Input label="از تاریخ" type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} />
-      <Input label="تا تاریخ" type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} />
+      <JalaliDatePicker label="از تاریخ" value={from} onChange={(value) => { setFrom(value); setPage(1); }} />
+      <JalaliDatePicker label="تا تاریخ" value={to} min={from || undefined} onChange={(value) => { setTo(value); setPage(1); }} />
       <div className="flex items-end"><Button variant="secondary" onClick={clear}>پاک‌کردن فیلترها</Button></div>
     </div>{invalidRange && <p className="mt-3 text-xs text-rose-600">تاریخ شروع نباید بعد از تاریخ پایان باشد.</p>}</Card>
     {invalidRange ? <EmptyState title="بازه زمانی نامعتبر است" description="تاریخ شروع را قبل از تاریخ پایان انتخاب کن." /> :
@@ -53,7 +54,8 @@ export default function CenterReservationsPage() {
               <p className="mt-1 text-sm text-slate-500">{serviceName(reservation.service)}</p>
               <p className="mt-2 text-sm text-slate-700">صاحب حیوان: <b>{reservation.owner.full_name}</b></p>
               {reservation.owner.phone && <a className="mt-1 inline-block text-sm text-emerald-700 hover:underline" href={`tel:${reservation.owner.phone}`} dir="ltr">{reservation.owner.phone}</a>}
-              <p className="mt-2 text-xs text-slate-500">{formatDateTime(reservation.slot_start)} تا {formatDateTime(reservation.slot_end)}</p>
+              <p className="mt-2 text-xs text-slate-500">{reservation.payment_type === "full" ? "پرداخت کامل" : "پیش‌پرداخت"}</p>
+              <p className="mt-2 text-xs text-slate-500">{reservation.start_date && reservation.end_date ? `${formatDate(reservation.start_date)} تا ${formatDate(reservation.end_date)}` : reservation.slot_start && reservation.slot_end ? `${formatDateTime(reservation.slot_start)} تا ${formatDateTime(reservation.slot_end)}` : "—"}</p>
             </div>
             <div className="text-left"><Badge tone={reservation.status === "confirmed" || reservation.status === "completed" ? "green" : reservation.status === "cancelled" || reservation.status === "expired" ? "red" : "yellow"}>{statusLabel[reservation.status] || reservation.status}</Badge><p className="mt-2 text-sm font-bold text-emerald-700">{formatPrice(reservation.total_price)}</p></div>
           </div>
