@@ -12,7 +12,27 @@ export default function ServicesPage() {
   const centerQuery = useQuery({ queryKey: ["center-admin-center"], queryFn: async () => (await centerAdminApi.center()).data });
   const isBoarding = centerQuery.data?.type === "boarding";
   const query = useQuery({ queryKey: ["center-services-admin"], queryFn: async () => (await centerAdminApi.services()).data }); const items = query.data?.items ?? [];
-  const save = useMutation({ mutationFn: () => { const payload = isBoarding ? { ...form, duration_minutes: null, capacity_per_slot: null } : form; return editing ? centerAdminApi.updateService(editing.id, payload) : centerAdminApi.createService(payload); }, onSuccess: async () => { await qc.invalidateQueries({ queryKey: ["center-services-admin"] }); setOpen(false); toast.show(editing ? "خدمت ویرایش شد." : "خدمت جدید ثبت شد.", "success"); }, onError: () => toast.show("ذخیره خدمت انجام نشد.", "error") });
+  const save = useMutation({
+  mutationFn: () => {
+    const {
+      duration_minutes,
+      capacity_per_slot,
+      ...boardingPayload
+    } = form;
+
+    const payload = isBoarding ? boardingPayload : form;
+
+    return editing
+      ? centerAdminApi.updateService(editing.id, payload)
+      : centerAdminApi.createService(payload);
+  },
+  onSuccess: async () => {
+    await qc.invalidateQueries({ queryKey: ["center-services-admin"] });
+    setOpen(false);
+    toast.show(editing ? "خدمت ویرایش شد." : "خدمت جدید ثبت شد.", "success");
+  },
+  onError: () => toast.show("ذخیره خدمت انجام نشد.", "error"),
+});
   const remove = async (id: number) => { if (!window.confirm("از حذف این خدمت مطمئنی؟")) return; try { await centerAdminApi.deleteService(id); await qc.invalidateQueries({ queryKey: ["center-services-admin"] }); toast.show("خدمت حذف شد.", "success"); } catch { toast.show("حذف خدمت انجام نشد.", "error"); } };
   const startEdit = (service: CenterAdminService) => { setEditing(service); setForm({ name: service.name, description: service.description, price: service.price, duration_minutes: service.duration_minutes, capacity_per_slot: service.capacity_per_slot, daily_capacity: service.daily_capacity, payment_methods: service.payment_methods, acceptance_conditions: service.acceptance_conditions }); setOpen(true); };
   const startCreate = () => { setEditing(null); setForm(blank); setOpen(true); };
