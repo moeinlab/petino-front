@@ -80,7 +80,7 @@ export default function DailyCapacitiesPage() {
         {(!validRange || !Number.isInteger(Number(capacity)) || Number(capacity) < 0) && <p className="mt-3 text-xs text-rose-600">بازه تاریخ معتبر و ظرفیت یک عدد صحیح بزرگ‌تر یا مساوی صفر باشد.</p>}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs leading-6 text-slate-500">ثبت گروهی، ظرفیت تمام روزهای بازه را ایجاد یا مقدار موجود را به‌روزرسانی می‌کند.</p>
-          <Button loading={bulk.isPending} disabled={!selectedServiceId || !validRange || !Number.isInteger(Number(capacity)) || Number(capacity) < 1} onClick={() => bulk.mutate()}>ثبت / به‌روزرسانی بازه</Button>
+          <Button loading={bulk.isPending} disabled={!selectedServiceId || !validRange || !Number.isInteger(Number(capacity)) || Number(capacity) < 0} onClick={() => bulk.mutate()}>ثبت / به‌روزرسانی بازه</Button>
         </div>
       </>}
     </Card>
