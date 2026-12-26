@@ -35,7 +35,11 @@ export default function DashboardLayout() {
     { to: "/dashboard/notifications", label: "اعلان‌ها", icon: "♢" },
   ];
   const centerLinks = user?.center_type === "boarding"
-    ? [...center.slice(0, 4), { to: "/dashboard/daily-capacities", label: "ظرفیت روزانه", icon: "▦" }, ...center.slice(4)]
+    ? [
+        ...center.slice(0, 4),
+        { to: "/dashboard/daily-capacities", label: "ظرفیت روزانه", icon: "▦" },
+        ...center.slice(4).filter((link) => link.to !== "/dashboard/blocked-slots"),
+      ]
     : center;
   const links = user?.role === "system_admin" ? admin : user?.role === "center_admin" ? centerLinks : owner;
   return <div className="min-h-screen bg-[#f7f8f5] md:flex">
