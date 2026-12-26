@@ -4,16 +4,23 @@ import { centerAdminApi } from "../../api/center-admin";
 import type { CenterType, CreateCenterRequest } from "../../types";
 import { Badge, Button, Card, EmptyState, Input, SectionTitle, Select, Textarea } from "../../components/ui";
 import { useToast } from "../../hooks/useToast";
+import { useAuth } from "../auth/AuthContext";
 
 const initial: CreateCenterRequest = { type: "vet", name: "", description: "", phone: "", address_text: "", city: "" };
 const statusText: Record<string, string> = { draft: "پیش‌نویس", pending_review: "در انتظار بررسی", approved: "تأییدشده", rejected: "ردشده" };
 export default function CenterEditPage() {
-  const qc = useQueryClient(); const toast = useToast();
+  const qc = useQueryClient(); const toast = useToast(); const { user } = useAuth();
   const query = useQuery({ queryKey: ["my-center"], queryFn: async () => (await centerAdminApi.center()).data, retry: false });
   const [form, setForm] = useState<CreateCenterRequest>(initial);
   const [documents, setDocuments] = useState<Record<string, File | null>>({ license: null, identity: null });
   const [uploading, setUploading] = useState(false);
-  useEffect(() => { if (query.data) setForm({ type: query.data.type, name: query.data.name, description: query.data.description, phone: query.data.phone, address_text: query.data.address_text, city: query.data.city }); }, [query.data]);
+  useEffect(() => {
+    if (query.data) {
+      setForm({ type: query.data.type, name: query.data.name, description: query.data.description, phone: query.data.phone, address_text: query.data.address_text, city: query.data.city });
+    } else if (user?.center_type) {
+      setForm((current) => ({ ...current, type: user.center_type! }));
+    }
+  }, [query.data, user?.center_type]);
   const save = useMutation({ mutationFn: async () => query.data ? centerAdminApi.updateCenter(form) : centerAdminApi.createCenter(form), onSuccess: async () => { await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("اطلاعات مرکز ذخیره شد.", "success"); }, onError: () => toast.show("ذخیره اطلاعات مرکز انجام نشد.", "error") });
   const upload = async (type: string) => { const file = documents[type]; if (!file) return; setUploading(true); try { await centerAdminApi.uploadDocument(file, type); setDocuments(s => ({ ...s, [type]: null })); await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("مدرک با موفقیت بارگذاری شد.", "success"); } catch { toast.show("بارگذاری مدرک انجام نشد.", "error"); } finally { setUploading(false); } };
   const submitReview = async () => { try { await centerAdminApi.submit(); await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("درخواست بررسی برای مرکز ثبت شد.", "success"); } catch { toast.show("ارسال درخواست بررسی انجام نشد. ابتدا اطلاعات و مدارک لازم را تکمیل کن.", "error"); } };
@@ -26,7 +33,7 @@ export default function CenterEditPage() {
     <Card className="max-w-3xl">
       {query.data?.rejection_reason && <div className="mb-5 rounded-xl bg-rose-50 p-4 text-sm leading-7 text-rose-700">دلیل رد درخواست: {query.data.rejection_reason}</div>}
       <form className="grid gap-4 sm:grid-cols-2" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
-        <Select label="نوع مرکز" value={form.type} disabled={!canEdit} onChange={e => set("type", e.target.value as CenterType)}><option value="vet">کلینیک دامپزشکی</option><option value="grooming">آرایش و پیرایش حیوانات</option><option value="boarding">اقامت حیوانات</option><option value="daycare">نگهداری روزانه</option></Select>
+        <Select label="نوع مرکز" value={form.type} disabled onChange={e => set("type", e.target.value as CenterType)}><option value="vet">کلینیک دامپزشکی</option><option value="grooming">آرایش و پیرایش حیوانات</option><option value="boarding">اقامت حیوانات</option><option value="daycare">نگهداری روزانه</option></Select>
         <Input label="نام مرکز" required value={form.name} disabled={!canEdit} onChange={e => set("name", e.target.value)} />
         <Input label="شماره تماس" required value={form.phone} disabled={!canEdit} onChange={e => set("phone", e.target.value)} />
         <Input label="شهر" required value={form.city} disabled={!canEdit} onChange={e => set("city", e.target.value)} />
