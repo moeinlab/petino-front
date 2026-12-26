@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { reservationsApi } from "../../api/reservations";
 import { Badge, Button, Card, Radio, SectionTitle } from "../../components/ui";
@@ -7,11 +7,12 @@ import { formatDate, formatDateTime, formatPrice } from "../../lib/formatters";
 
 export default function PayPage() {
   const id = Number(useParams().id);
+  const navigate = useNavigate();
   const { data, isLoading, isError } = useQuery({ queryKey: ["reservation", id], queryFn: async () => (await reservationsApi.get(id)).data, enabled: !!id });
   const [paymentType, setPaymentType] = useState<"full" | "prepayment">("prepayment");
   const pay = async () => {
     const { data: payment } = await reservationsApi.pay(id, paymentType);
-    window.location.assign(payment.payment_url);
+    navigate(payment.payment_url);
   };
   if (isLoading) return <p>در حال بارگذاری...</p>;
   if (isError || !data) return <p>اطلاعات رزرو دریافت نشد.</p>;
