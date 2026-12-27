@@ -56,7 +56,7 @@ function PetCard({ pet, onRemove }: { pet: Pet; onRemove: (id: number) => void }
         </div>
         {pet.notes && <p className="mt-3 line-clamp-2 text-xs leading-6 text-slate-500">{pet.notes}</p>}
         <div className="mt-5 flex items-center gap-2">
-          <Link to={`/dashboard/pets/${pet.id}/edit`} className="flex-1"><Button size="sm" variant="secondary" block className="w-full">ویرایش اطلاعات</Button></Link>
+          <Link to={`/dashboard/pets/${pet.id}/edit`} className="flex-1"><Button size="sm" variant="secondary" className="w-full">ویرایش اطلاعات</Button></Link>
           <Button size="sm" variant="ghost" className="text-rose-600 hover:bg-rose-50" onClick={() => onRemove(pet.id)}>حذف</Button>
         </div>
       </div>
