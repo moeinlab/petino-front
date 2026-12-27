@@ -77,7 +77,7 @@ export default function ProfilePage() {
         </div>
         <Input label="نام و نام خانوادگی" value={name} onChange={event => setName(event.target.value)} />
         <Input label="نام کاربری" value={username} onChange={event => setUsername(event.target.value)} />
-        <Input label="شماره تماس" type="tel" value={phone} onChange={event => setPhone(event.target.value)} />
+        <Input label="شماره تماس" type="tel" required={user?.role === "center_admin"} value={phone} onChange={event => setPhone(event.target.value)} />{user?.role === "center_admin" && <p className="text-xs text-slate-500">برای ارسال مرکز به بررسی، ثبت شماره تماس در پروفایل الزامی است.</p>}
         <Input label="ایمیل" type="email" value={email} onChange={event => setEmail(event.target.value)} />
         <Button onClick={save} loading={saving}>ذخیره تغییرات</Button>
       </div></Card>
