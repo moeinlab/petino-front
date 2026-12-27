@@ -69,6 +69,7 @@ export const adminApi = {
   createPet: (data: AdminPetCreate) => api.post<AdminPet>("/admin/pets", data),
   updatePet: (id: number, data: AdminPetPatch) => api.patch<AdminPet>(`/admin/pets/${id}`, data),
   deletePet: (id: number) => api.delete<void>(`/admin/pets/${id}`),
+  activatePet: (id: number) => api.post<AdminPet>(`/admin/pets/${id}/activate`),
 
   // Reservations
   reservations: (params: AdminReservationParams = {}) =>
