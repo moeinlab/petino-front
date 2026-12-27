@@ -62,6 +62,7 @@ export interface PublicService {
   center_id: number;
   name: string;
   description: string;
+  photo_url: string | null;
   price: number;
   duration_minutes: number | null;
   capacity_per_slot: number | null;
