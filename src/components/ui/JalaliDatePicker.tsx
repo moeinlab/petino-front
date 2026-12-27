@@ -71,7 +71,7 @@ export function JalaliDatePicker({ label, value, onChange, min, max, disabled, p
   const maxTime = max ? fromISO(max).getTime() : Number.POSITIVE_INFINITY;
   const move = (amount: number) => setVisible((current) => shiftMonth(current.year, current.month, amount));
 
-  return <div className="relative space-y-1.5">
+  return <div className={`relative space-y-1.5 ${open ? "z-50" : "z-0"}`}>
     {label && <label className="block text-sm font-semibold text-slate-700">{label}</label>}
     <button type="button" disabled={disabled} onClick={() => { if (value) { const p = parts(fromISO(value)); setVisible({ year: p.year, month: p.month }); } setOpen((current) => !current); }} className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-right text-sm disabled:cursor-not-allowed disabled:opacity-50">
       <span className={value ? "text-slate-800" : "text-slate-400"}>{value ? format(value) : placeholder}</span><span aria-hidden="true">▦</span>
