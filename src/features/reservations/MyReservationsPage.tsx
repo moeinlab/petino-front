@@ -25,7 +25,7 @@ export default function MyReservationsPage() {
       await queryClient.invalidateQueries({ queryKey: ["reservations"] });
       toast.show("درخواست لغو ثبت شد.", "success");
     } catch {
-      toast.show("لغو رزرو ممکن نیست یا مهلت آن گذشته است.", "error");
+      toast.show("فقط رزروهای پرداخت‌نشده قابل لغو هستند؛ مهلت رزرو هم نباید تمام شده باشد.", "error");
     }
   };
   return <><SectionTitle title="رزروهای من" description="وضعیت نوبت‌های ثبت‌شده رو پیگیری کن." action={<Link to="/centers"><Button variant="secondary">رزرو جدید</Button></Link>} />
