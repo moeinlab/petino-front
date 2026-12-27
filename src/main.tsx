@@ -6,12 +6,19 @@ import { queryClient } from "./lib/queryClient";
 import { router } from "./routes";
 import { AuthProvider } from "./features/auth/AuthContext";
 import { ToastProvider } from "./hooks/useToast";
+import BackendStartupGate from "./components/BackendStartupGate";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <ToastProvider><AuthProvider><RouterProvider router={router} /></AuthProvider></ToastProvider>
+      <ToastProvider>
+        <BackendStartupGate>
+          <AuthProvider>
+            <RouterProvider router={router} />
+          </AuthProvider>
+        </BackendStartupGate>
+      </ToastProvider>
     </QueryClientProvider>
   </React.StrictMode>
 );
