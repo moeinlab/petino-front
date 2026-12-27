@@ -36,6 +36,13 @@ export const centerAdminApi = {
   createCenter: (data: CreateCenterRequest) => api.post<CenterAdminCenter>("/center-admin/center", data),
   updateCenter: (data: UpdateCenterRequest) => api.patch<CenterAdminCenter>("/center-admin/center", data),
   submit: () => api.post<{ status: "pending_review" }>("/center-admin/center/submit"),
+  uploadCenterPhoto: (file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return api.post<CenterAdminCenter>("/center-admin/center/photo", body, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
   uploadDocument: (file: File, doc_type: string) => {
     const body = new FormData();
     body.append("file", file);
@@ -54,6 +61,13 @@ export const centerAdminApi = {
   updateService: (id: number, data: UpdateServiceRequest) =>
     api.patch<CenterAdminService>(`/center-admin/services/${id}`, data),
   deleteService: (id: number) => api.delete<void>(`/center-admin/services/${id}`),
+  uploadServicePhoto: (id: number, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return api.post<CenterAdminService>(`/center-admin/services/${id}/photo`, body, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
   blockedSlots: () => api.get<ItemsResponse<BlockedSlot>>("/center-admin/blocked-slots"),
   createBlockedSlot: (data: CreateBlockedSlotRequest) =>
     api.post<BlockedSlot>("/center-admin/blocked-slots", data),
