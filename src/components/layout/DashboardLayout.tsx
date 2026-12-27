@@ -24,6 +24,7 @@ export default function DashboardLayout() {
     { to: "/dashboard/reservations", label: "رزروها", icon: "▣" },
     { to: "/dashboard/blocked-slots", label: "زمان‌های مسدود", icon: "⊘" },
     { to: "/dashboard/notifications", label: "اعلان‌ها", icon: "♢" },
+    { to: "/dashboard/help", label: "راهنما", icon: "؟" },
     { to: "/dashboard/profile", label: "پروفایل", icon: "◉" },
   ];
   const admin = [
