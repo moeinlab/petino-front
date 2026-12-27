@@ -27,8 +27,17 @@ const fallbackPhotos: Record<CenterType, string[]> = {
   ],
 };
 
+
+export function getMediaUrl(photoUrl?: string | null) {
+  if (!photoUrl) return "";
+  if (/^https?:\/\//i.test(photoUrl)) return photoUrl;
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
+  const backendOrigin = apiUrl.replace(/\/api\/v1\/?$/, "");
+  return photoUrl.startsWith("/") ? `${backendOrigin}${photoUrl}` : `${backendOrigin}/${photoUrl}`;
+}
+
 export function getCenterPhoto(type: CenterType, id: number, photoUrl?: string | null) {
-  if (photoUrl?.trim()) return photoUrl;
+  if (photoUrl?.trim()) return getMediaUrl(photoUrl);
   const photos = fallbackPhotos[type];
   return photos[Math.abs(id) % photos.length];
 }
