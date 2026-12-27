@@ -6,6 +6,7 @@ import type { PetGender, PetRequest, PetSpecies } from "../../types";
 import { Button, Card, Input, Select, Textarea, Skeleton } from "../../components/ui";
 import { JalaliDatePicker } from "../../components/ui/JalaliDatePicker";
 import { useToast } from "../../hooks/useToast";
+import { getMediaUrl } from "../../lib/center-images";
 
 const speciesOptions: { value: PetSpecies; label: string; emoji: string; description: string }[] = [
   { value: "dog", label: "سگ", emoji: "🐶", description: "دوست وفادار" },
@@ -21,6 +22,7 @@ export default function PetFormPage() {
   const nav = useNavigate();
   const toast = useToast();
   const qc = useQueryClient();
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [form, setForm] = useState({
     name: "",
     species: "dog" as PetSpecies,
@@ -52,10 +54,14 @@ export default function PetFormPage() {
   }, [pet.data]);
 
   const save = useMutation({
-    mutationFn: (payload: PetRequest) => petId ? petsApi.update(petId, payload) : petsApi.create(payload),
-    onSuccess: async () => {
+    mutationFn: async (payload: PetRequest) => {
+      const response = petId ? await petsApi.update(petId, payload) : await petsApi.create(payload);
+      if (photoFile) await petsApi.uploadPhoto(response.data.id, photoFile);
+      return response.data;
+    },
+    onSuccess: async (savedPet) => {
       await qc.invalidateQueries({ queryKey: ["pets"] });
-      if (petId) await qc.invalidateQueries({ queryKey: ["pet", petId] });
+      await qc.invalidateQueries({ queryKey: ["pet", savedPet.id] });
       toast.show(petId ? "اطلاعات حیوان ویرایش شد." : "اطلاعات حیوان ثبت شد.", "success");
       nav("/dashboard/pets");
     },
@@ -121,6 +127,28 @@ export default function PetFormPage() {
                 <span className="mt-1 block text-[10px] text-slate-400">{option.description}</span>
               </button>
             ))}
+          </div>
+        </Card>
+
+        <Card>
+          <div className="mb-4"><h2 className="font-black text-[#294331]">تصویر حیوان</h2><p className="mt-1 text-xs text-slate-400">یک تصویر JPG، PNG یا WebP انتخاب کن (حداکثر ۵ مگابایت).</p></div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            {(photoFile || pet.data?.photo_url) && (
+              <img src={photoFile ? URL.createObjectURL(photoFile) : getMediaUrl(pet.data?.photo_url)} alt="پیش‌نمایش تصویر حیوان" className="h-28 w-28 rounded-2xl object-cover" />
+            )}
+            <div className="space-y-2">
+              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => setPhotoFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-600 file:ml-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:px-4 file:py-2 file:font-semibold file:text-emerald-800" />
+              {pet.data?.photo_url && !photoFile && (
+                <Button type="button" size="sm" variant="ghost" onClick={async () => {
+                  try {
+                    await petsApi.deletePhoto(petId!);
+                    await qc.invalidateQueries({ queryKey: ["pet", petId] });
+                    toast.show("تصویر حیوان حذف شد.", "success");
+                  } catch { toast.show("حذف تصویر انجام نشد.", "error"); }
+                }}>حذف تصویر فعلی</Button>
+              )}
+              {photoFile && <Button type="button" size="sm" variant="ghost" onClick={() => setPhotoFile(null)}>لغو انتخاب تصویر</Button>}
+            </div>
           </div>
         </Card>
 
