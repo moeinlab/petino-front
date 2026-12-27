@@ -56,13 +56,25 @@ export default function PetFormPage() {
   const save = useMutation({
     mutationFn: async (payload: PetRequest) => {
       const response = petId ? await petsApi.update(petId, payload) : await petsApi.create(payload);
-      if (photoFile) await petsApi.uploadPhoto(response.data.id, photoFile);
       return response.data;
     },
     onSuccess: async (savedPet) => {
+      let photoSaved = true;
+      if (photoFile) {
+        try {
+          await petsApi.uploadPhoto(savedPet.id, photoFile);
+        } catch {
+          photoSaved = false;
+        }
+      }
       await qc.invalidateQueries({ queryKey: ["pets"] });
       await qc.invalidateQueries({ queryKey: ["pet", savedPet.id] });
-      toast.show(petId ? "اطلاعات حیوان ویرایش شد." : "اطلاعات حیوان ثبت شد.", "success");
+      toast.show(
+        photoSaved
+          ? (petId ? "اطلاعات حیوان ویرایش شد." : "اطلاعات حیوان ثبت شد.")
+          : "اطلاعات حیوان ذخیره شد، اما آپلود تصویر انجام نشد.",
+        photoSaved ? "success" : "error",
+      );
       nav("/dashboard/pets");
     },
     onError: () => toast.show("ذخیره اطلاعات انجام نشد.", "error"),
