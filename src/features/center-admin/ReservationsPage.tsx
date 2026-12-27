@@ -77,7 +77,7 @@ export default function CenterReservationsPage() {
         description="رزروهای مشتریان مرکز را بررسی و بر اساس وضعیت یا تاریخ مرتب کن."
       />
 
-      <Card className="mb-5 overflow-hidden">
+      <Card className="relative z-0 mb-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-bold text-slate-900">وضعیت رزروها</h2>
