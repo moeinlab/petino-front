@@ -10,6 +10,7 @@ export interface AdminOwner {
   username: string;
   email: string;
   phone: string | null;
+  photo_url?: string | null;
 }
 
 export interface AdminCenter {
@@ -33,6 +34,19 @@ export interface AdminCenter {
     open_time: string;
     close_time: string;
     is_closed: boolean;
+  }>;
+  services: Array<{
+    id: number;
+    name: string;
+    description: string;
+    photo_url: string | null;
+    price: number;
+    duration_minutes: number | null;
+    capacity_per_slot: number | null;
+    daily_capacity: number | null;
+    payment_methods: string[];
+    acceptance_conditions: string;
+    is_active: boolean;
   }>;
 }
 
