@@ -8,6 +8,8 @@ export interface User {
   email: string;
   role: UserRole;
   center_type: CenterType | null;
+  phone?: string | null;
+  photo_url?: string | null;
 }
 
 export interface LoginRequest {
