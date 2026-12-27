@@ -25,6 +25,7 @@ import DailyCapacitiesPage from "../features/center-admin/DailyCapacitiesPage";
 import BlockedSlotsPage from "../features/center-admin/BlockedSlotsPage";
 import NotificationsPage from "../features/notifications/NotificationsPage";
 import PendingCentersPage from "../features/admin/PendingCentersPage";
+import AdminDashboardPage from "../features/admin/DashboardPage";
 import AdminCentersListPage from "../features/admin/AdminCentersListPage";
 import AdminCenterFormPage from "../features/admin/AdminCenterFormPage";
 import AdminServicesListPage from "../features/admin/AdminServicesListPage";
@@ -42,7 +43,7 @@ function Forbidden() {
 function DashboardHome() {
   const { user } = useAuth();
   if (user?.role === "center_admin") return <CenterDashboardPage />;
-  if (user?.role === "system_admin") return <PendingCentersPage />;
+  if (user?.role === "system_admin") return <AdminDashboardPage />;
   return <OwnerDashboardPage />;
 }
 function DashboardReservations() {
