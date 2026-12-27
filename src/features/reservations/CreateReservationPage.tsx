@@ -53,6 +53,7 @@ export default function CreateReservationPage() {
     queryKey: ["pets"],
     queryFn: async () => (await petsApi.list()).data,
   });
+  const activePets = (pets.data?.items ?? []).filter((pet) => !pet.is_deleted);
 
   const service = services.data?.items.find((item) => item.id === serviceId);
   const isStay = center.data?.type === "boarding";
@@ -189,13 +190,19 @@ export default function CreateReservationPage() {
                 <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
               ) : pets.isError ? (
                 <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">دریافت فهرست حیوانات ممکن نشد. صفحه را دوباره بارگذاری کن.</p>
-              ) : pets.data?.items.length ? (
+              ) : activePets.length ? (
                 <Select label="حیوانی که می‌خواهی برایش رزرو انجام دهی" value={petId} onChange={(event) => setPetId(event.target.value)}>
                   <option value="">انتخاب حیوان خانگی</option>
-                  {pets.data.items.map((pet) => (
+                  {activePets.map((pet) => (
                     <option key={pet.id} value={pet.id}>{pet.name}</option>
                   ))}
                 </Select>
+              ) : pets.data?.items.length ? (
+                <div className="rounded-2xl border border-dashed border-amber-200 bg-amber-50 p-5 text-center">
+                  <p className="text-sm font-bold text-amber-800">همه حیوانات ثبت‌شده غیرفعال هستند</p>
+                  <p className="mt-1 text-xs leading-6 text-amber-700">برای رزرو جدید باید مدیر سیستم یکی از حیوانات را دوباره فعال کند.</p>
+                  <Link to="/dashboard/pets" className="mt-3 inline-block text-xs font-bold text-emerald-700 underline">مشاهده حیوانات</Link>
+                </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-[#dce7d7] bg-[#f8faf6] p-5 text-center">
                   <div className="text-3xl">🐶</div>
