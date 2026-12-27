@@ -43,6 +43,7 @@ export const centerAdminApi = {
       headers: { "Content-Type": "multipart/form-data" },
     });
   },
+  deleteCenterPhoto: () => api.delete<CenterAdminCenter>("/center-admin/center/photo"),
   uploadDocument: (file: File, doc_type: string) => {
     const body = new FormData();
     body.append("file", file);
@@ -68,6 +69,7 @@ export const centerAdminApi = {
       headers: { "Content-Type": "multipart/form-data" },
     });
   },
+  deleteServicePhoto: (id: number) => api.delete<CenterAdminService>(`/center-admin/services/${id}/photo`),
   blockedSlots: () => api.get<ItemsResponse<BlockedSlot>>("/center-admin/blocked-slots"),
   createBlockedSlot: (data: CreateBlockedSlotRequest) =>
     api.post<BlockedSlot>("/center-admin/blocked-slots", data),
