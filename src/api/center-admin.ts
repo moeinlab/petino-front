@@ -54,6 +54,7 @@ export const centerAdminApi = {
       { headers: { "Content-Type": "multipart/form-data" } },
     );
   },
+  deleteDocument: (id: number) => api.delete<void>(`/center-admin/center/documents/${id}`),
   workingHours: () => api.get<ItemsResponse<WorkingHour>>("/center-admin/working-hours"),
   updateWorkingHours: (items: WorkingHour[]) =>
     api.put<ItemsResponse<WorkingHour>>("/center-admin/working-hours", { items }),
