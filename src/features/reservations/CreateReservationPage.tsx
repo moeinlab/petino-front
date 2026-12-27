@@ -75,7 +75,7 @@ export default function CreateReservationPage() {
 
   const totalPrice = isStay ? (service?.price ?? 0) * nights : (service?.price ?? 0);
   const centerPhoto = center.data
-    ? getCenterPhoto(centerData.type, centerData.id, center.data.photo_url)
+    ? getCenterPhoto(center.data.type, center.data.id, center.data.photo_url)
     : "";
 
   const submit = async () => {
