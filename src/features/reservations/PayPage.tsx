@@ -38,7 +38,7 @@ export default function PayPage() {
     ? `${formatDate(data.start_date)} تا ${formatDate(data.end_date)}`
     : data.slot_start ? formatDateTime(data.slot_start) : "—";
   return <>
-    <SectionTitle title="پرداخت رزرو" description="نوع پرداخت را انتخاب کن و سپس به درگاه پرداخت برو." />
+    <SectionTitle title="پرداخت رزرو" description="مبلغ کامل رزرو را بررسی کن و سپس به درگاه پرداخت برو." />
     <Card className="max-w-xl">
       <div className="mb-5 flex items-center justify-between"><span className="font-bold">رزرو شماره {data.id}</span><Badge tone="yellow">در انتظار پرداخت</Badge></div>
       <div className="space-y-3 text-sm">
