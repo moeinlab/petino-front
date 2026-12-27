@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { petsApi } from "../../api/pets";
-import { Button, Card, EmptyState, Skeleton } from "../../components/ui";
+import { Badge, Button, Card, EmptyState, Skeleton } from "../../components/ui";
 import { useToast } from "../../hooks/useToast";
 import { formatDate } from "../../lib/formatters";
 import { getMediaUrl } from "../../lib/center-images";
@@ -39,7 +39,7 @@ function PetCard({ pet, onRemove }: { pet: Pet; onRemove: (id: number) => void }
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-black text-[#294331]">{pet.name}</h2>
+            <div className="flex flex-wrap items-center gap-2"><h2 className="truncate text-lg font-black text-[#294331]">{pet.name}</h2>{pet.is_deleted && <Badge tone="orange">غیرفعال</Badge>}</div>
             <p className="mt-1 truncate text-sm text-slate-500">{pet.breed || "نژاد ثبت نشده"}</p>
           </div>
           <span className="rounded-xl bg-[#f2f5ee] px-3 py-2 text-xs font-bold text-[#55705a]">{pet.gender === "male" ? "نر" : "ماده"}</span>
@@ -57,7 +57,7 @@ function PetCard({ pet, onRemove }: { pet: Pet; onRemove: (id: number) => void }
         {pet.notes && <p className="mt-3 line-clamp-2 text-xs leading-6 text-slate-500">{pet.notes}</p>}
         <div className="mt-5 flex items-center gap-2">
           <Link to={`/dashboard/pets/${pet.id}/edit`} className="flex-1"><Button size="sm" variant="secondary" className="w-full">ویرایش اطلاعات</Button></Link>
-          <Button size="sm" variant="ghost" className="text-rose-600 hover:bg-rose-50" onClick={() => onRemove(pet.id)}>حذف</Button>
+          {!pet.is_deleted && <Button size="sm" variant="ghost" className="text-rose-600 hover:bg-rose-50" onClick={() => onRemove(pet.id)}>غیرفعال‌سازی</Button>}
         </div>
       </div>
     </Card>
