@@ -75,7 +75,7 @@ export default function CreateReservationPage() {
 
   const totalPrice = isStay ? (service?.price ?? 0) * nights : (service?.price ?? 0);
   const centerPhoto = center.data
-    ? getCenterPhoto(center.data.type, center.data.id, center.data.photo_url)
+    ? getCenterPhoto(centerData.type, centerData.id, center.data.photo_url)
     : "";
 
   const submit = async () => {
@@ -138,6 +138,8 @@ export default function CreateReservationPage() {
       </main>
     );
   }
+
+  const centerData = center.data;
 
   return (
     <main className="container-page py-8 md:py-11">
@@ -349,21 +351,21 @@ export default function CreateReservationPage() {
             <div className="relative h-48 overflow-hidden bg-[#e8eee3]">
               <img
                 src={centerPhoto}
-                alt={`تصویر ${center.data.name}`}
+                alt={`تصویر ${centerData.name}`}
                 onError={(event) => {
                   event.currentTarget.onerror = null;
-                  event.currentTarget.src = getCenterFallbackPhoto(center.data.type, center.data.id);
+                  event.currentTarget.src = getCenterFallbackPhoto(centerData.type, centerData.id);
                 }}
                 className="h-full w-full object-cover"
               />
               <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#52734f] shadow-sm">
-                {centerTypeIcon(center.data.type)} {centerTypeLabel(center.data.type)}
+                {centerTypeIcon(centerData.type)} {centerTypeLabel(centerData.type)}
               </span>
             </div>
             <div className="p-5">
               <p className="text-xs font-bold text-[#78936e]">مرکز انتخاب‌شده</p>
-              <h2 className="mt-2 text-xl font-black text-[#304a35]">{center.data.name}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">{center.data.city} · {center.data.address_text}</p>
+              <h2 className="mt-2 text-xl font-black text-[#304a35]">{centerData.name}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-500">{centerData.city} · {centerData.address_text}</p>
               <Link to={`/centers/${centerId}`} className="mt-3 inline-flex text-xs font-bold text-[#52734f] hover:underline">مشاهده صفحه مرکز ←</Link>
             </div>
           </Card>
