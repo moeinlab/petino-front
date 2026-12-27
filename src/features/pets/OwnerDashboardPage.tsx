@@ -157,7 +157,7 @@ export default function OwnerDashboardPage() {
                   <div key={pet.id} className="flex items-center gap-3">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#edf3e9] text-2xl">{pet.species === "cat" ? "🐱" : pet.species === "dog" ? "🐶" : pet.species === "bird" ? "🐦" : pet.species === "rabbit" ? "🐰" : "🐾"}</div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-bold text-slate-800">{pet.name}</p>
+                      <div className="flex items-center gap-2"><p className="truncate font-bold text-slate-800">{pet.name}</p>{pet.is_deleted && <Badge tone="orange">غیرفعال</Badge>}</div>
                       <p className="mt-1 truncate text-xs text-slate-500">{pet.breed || pet.species}</p>
                     </div>
                     <Link to={`/dashboard/pets/${pet.id}/edit`} className="text-xs font-semibold text-emerald-700">ویرایش</Link>
