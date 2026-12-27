@@ -1,5 +1,8 @@
 name: Frontend checks
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main]
@@ -19,6 +22,15 @@ jobs:
           cache: npm
       - name: Install dependencies and refresh lockfile
         run: npm install --ignore-scripts
+      - name: Commit refreshed dependency lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- package-lock.json; then
+            git add package-lock.json
+            git commit -m "Update frontend dependency lockfile"
+            git push origin HEAD:main
+          fi
       - name: Build and type-check
         run: npm run build
       - name: Upload generated lockfile
