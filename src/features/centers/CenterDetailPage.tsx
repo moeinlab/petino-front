@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { centersApi } from "../../api/centers";
 import { Badge, Button, Card, EmptyState } from "../../components/ui";
 import { centerTypeIcon, centerTypeLabel, formatPrice } from "../../lib/formatters";
-import { getCenterFallbackPhoto, getCenterPhoto } from "../../lib/center-images";
+import { getCenterFallbackPhoto, getCenterPhoto, getMediaUrl } from "../../lib/center-images";
 
 const weekDays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
 
@@ -51,7 +51,7 @@ export default function CenterDetailPage() {
         {services.isLoading ? <div className="mt-5 space-y-3"><div className="h-24 animate-pulse rounded-xl bg-slate-100"/><div className="h-24 animate-pulse rounded-xl bg-slate-100"/></div>
           : services.isError ? <p className="mt-5 text-sm text-rose-600">دریافت خدمات با خطا مواجه شد.</p>
             : services.data?.items.length ? <div className="mt-5 space-y-3">{services.data.items.map((service) => <div key={service.id} className="rounded-2xl border border-[#e9eee5] p-4 transition hover:border-[#cbdac5] hover:shadow-md">
-              <div className="font-extrabold text-[#354b38]">{service.name}</div><p className="mt-1 text-xs leading-6 text-slate-500">{c.type === "boarding" ? `ظرفیت روزانه: ${service.daily_capacity ?? "—"}` : `${service.duration_minutes ?? "—"} دقیقه`}</p>
+              {service.photo_url && <img src={getMediaUrl(service.photo_url)} alt={`تصویر خدمت ${service.name}`} loading="lazy" className="mb-3 h-36 w-full rounded-xl object-cover" />}<div className="font-extrabold text-[#354b38]">{service.name}</div><p className="mt-1 text-xs leading-6 text-slate-500">{c.type === "boarding" ? `ظرفیت روزانه: ${service.daily_capacity ?? "—"}` : `${service.duration_minutes ?? "—"} دقیقه`}</p>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><b className="text-[#52734f]">{formatPrice(service.price)}{c.type === "boarding" ? " / روز" : ""}</b><Link to={`/reservations/new?center=${id}&service=${service.id}`}><Button size="sm">{c.type === "boarding" ? "رزرو اقامت" : c.type === "daycare" ? "رزرو نگهداری" : "رزرو نوبت"}</Button></Link></div>
             </div>)}</div> : <p className="mt-5 rounded-xl bg-[#f6f7f3] p-4 text-sm text-slate-500">هنوز خدمتی برای این مرکز ثبت نشده.</p>}
       </Card>
