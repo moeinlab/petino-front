@@ -19,11 +19,25 @@ export default function ProfilePage() {
     setSaving(true);
     try {
       await authApi.updateMe({ full_name: name.trim(), email: email.trim() });
-      if (photo) await authApi.uploadPhoto(photo);
-      await refreshUser(); setPhoto(null);
-      toast.show("پروفایل به‌روزرسانی شد.", "success");
-    } catch { toast.show("ذخیره اطلاعات انجام نشد. اطلاعات حساب یا فایل تصویر را بررسی کن.", "error"); }
-    finally { setSaving(false); }
+    } catch {
+      toast.show("ذخیره اطلاعات حساب انجام نشد.", "error");
+      setSaving(false);
+      return;
+    }
+    if (photo) {
+      try {
+        await authApi.uploadPhoto(photo);
+        setPhoto(null);
+      } catch {
+        await refreshUser();
+        toast.show("اطلاعات حساب ذخیره شد، اما آپلود تصویر انجام نشد.", "error");
+        setSaving(false);
+        return;
+      }
+    }
+    await refreshUser();
+    toast.show("پروفایل به‌روزرسانی شد.", "success");
+    setSaving(false);
   };
   const removePhoto = async () => {
     try { await authApi.deletePhoto(); await refreshUser(); toast.show("تصویر پروفایل حذف شد.", "success"); }
