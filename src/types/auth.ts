@@ -42,7 +42,9 @@ export interface RefreshResponse {
 
 export interface UpdateMeRequest {
   full_name?: string;
+  username?: string;
   email?: string;
+  phone?: string | null;
 }
 
 export interface ChangePasswordRequest {
