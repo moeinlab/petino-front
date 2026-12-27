@@ -9,16 +9,28 @@ export default function ProfilePage() {
   const { user, refreshUser } = useAuth();
   const toast = useToast();
   const [name, setName] = useState(user?.full_name || "");
+  const [username, setUsername] = useState(user?.username || "");
   const [email, setEmail] = useState(user?.email || "");
+  const [phone, setPhone] = useState(user?.phone || "");
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
-  useEffect(() => { setName(user?.full_name || ""); setEmail(user?.email || ""); }, [user]);
+  useEffect(() => {
+    setName(user?.full_name || "");
+    setUsername(user?.username || "");
+    setEmail(user?.email || "");
+    setPhone(user?.phone || "");
+  }, [user]);
   const save = async () => {
     setSaving(true);
     try {
-      await authApi.updateMe({ full_name: name.trim(), email: email.trim() });
+      await authApi.updateMe({
+        full_name: name.trim(),
+        username: username.trim(),
+        email: email.trim(),
+        phone: phone.trim() || null,
+      });
     } catch {
       toast.show("ذخیره اطلاعات حساب انجام نشد.", "error");
       setSaving(false);
@@ -64,6 +76,8 @@ export default function ProfilePage() {
           </div>
         </div>
         <Input label="نام و نام خانوادگی" value={name} onChange={event => setName(event.target.value)} />
+        <Input label="نام کاربری" value={username} onChange={event => setUsername(event.target.value)} />
+        <Input label="شماره تماس" type="tel" value={phone} onChange={event => setPhone(event.target.value)} />
         <Input label="ایمیل" type="email" value={email} onChange={event => setEmail(event.target.value)} />
         <Button onClick={save} loading={saving}>ذخیره تغییرات</Button>
       </div></Card>
