@@ -5,6 +5,7 @@ import type { CenterType, CreateCenterRequest } from "../../types";
 import { Badge, Button, Card, EmptyState, Input, SectionTitle, Select, Textarea } from "../../components/ui";
 import { useToast } from "../../hooks/useToast";
 import { useAuth } from "../auth/AuthContext";
+import { getMediaUrl } from "../../lib/center-images";
 
 const initial: CreateCenterRequest = { type: "vet", name: "", description: "", phone: "", address_text: "", city: "" };
 const statusText: Record<string, string> = { draft: "پیش‌نویس", pending_review: "در انتظار بررسی", approved: "تأییدشده", rejected: "ردشده" };
@@ -14,6 +15,8 @@ export default function CenterEditPage() {
   const [form, setForm] = useState<CreateCenterRequest>(initial);
   const [documents, setDocuments] = useState<Record<string, File | null>>({ license: null, identity: null });
   const [uploading, setUploading] = useState(false);
+  const [centerPhoto, setCenterPhoto] = useState<File | null>(null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   useEffect(() => {
     if (query.data) {
       setForm({ type: query.data.type, name: query.data.name, description: query.data.description, phone: query.data.phone, address_text: query.data.address_text, city: query.data.city });
@@ -23,6 +26,20 @@ export default function CenterEditPage() {
   }, [query.data, user?.center_type]);
   const save = useMutation({ mutationFn: async () => query.data ? centerAdminApi.updateCenter(form) : centerAdminApi.createCenter(form), onSuccess: async () => { await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("اطلاعات مرکز ذخیره شد.", "success"); }, onError: () => toast.show("ذخیره اطلاعات مرکز انجام نشد.", "error") });
   const upload = async (type: string) => { const file = documents[type]; if (!file) return; setUploading(true); try { await centerAdminApi.uploadDocument(file, type); setDocuments(s => ({ ...s, [type]: null })); await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("مدرک با موفقیت بارگذاری شد.", "success"); } catch { toast.show("بارگذاری مدرک انجام نشد.", "error"); } finally { setUploading(false); } };
+  const uploadCenterPhoto = async () => {
+    if (!centerPhoto) return;
+    setUploadingPhoto(true);
+    try {
+      await centerAdminApi.uploadCenterPhoto(centerPhoto);
+      setCenterPhoto(null);
+      await qc.invalidateQueries({ queryKey: ["my-center"] });
+      toast.show("تصویر مرکز با موفقیت به‌روزرسانی شد.", "success");
+    } catch {
+      toast.show("بارگذاری تصویر مرکز انجام نشد.", "error");
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
   const submitReview = async () => { try { await centerAdminApi.submit(); await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("درخواست بررسی برای مرکز ثبت شد.", "success"); } catch { toast.show("ارسال درخواست بررسی انجام نشد. ابتدا اطلاعات و مدارک لازم را تکمیل کن.", "error"); } };
   const set = (key: keyof CreateCenterRequest, value: string) => setForm(s => ({ ...s, [key]: value }));
   if (query.isLoading) return <p className="py-10 text-center text-slate-500">در حال دریافت اطلاعات مرکز…</p>;
@@ -41,6 +58,16 @@ export default function CenterEditPage() {
         <div className="sm:col-span-2"><Textarea label="درباره مرکز" rows={4} value={form.description} disabled={!canEdit} onChange={e => set("description", e.target.value)} /></div>
         {canEdit && <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" loading={save.isPending}>ذخیره اطلاعات مرکز</Button>{query.data && <Button type="button" variant="secondary" onClick={submitReview}>ارسال برای بررسی</Button>}</div>}
       </form>
+      {query.data && <div className="mt-6 border-t border-slate-100 pt-5">
+        <h3 className="font-bold text-slate-800">تصویر اصلی مرکز</h3>
+        <p className="mt-1 text-sm text-slate-500">این تصویر در فهرست مراکز و بالای صفحه معرفی مرکز نمایش داده می‌شود. فرمت‌های JPG، PNG و WebP تا ۵ مگابایت پشتیبانی می‌شوند.</p>
+        {query.data.photo_url && <img src={getMediaUrl(query.data.photo_url)} alt="تصویر فعلی مرکز" className="mt-4 h-48 w-full max-w-md rounded-2xl object-cover" />}
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingPhoto} onChange={e => setCenterPhoto(e.target.files?.[0] ?? null)} className="max-w-full text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-[#edf3e9] file:px-3 file:py-2 file:font-semibold file:text-[#456747]" />
+          <Button type="button" disabled={!centerPhoto || uploadingPhoto} loading={uploadingPhoto} onClick={uploadCenterPhoto}>بارگذاری تصویر مرکز</Button>
+        </div>
+        {centerPhoto && <p className="mt-2 text-xs text-slate-500">فایل انتخاب‌شده: {centerPhoto.name}</p>}
+      </div>}
     </Card>
     {query.data && <Card className="mt-5 max-w-3xl"><h2 className="mb-2 font-bold">مدارک مرکز</h2><p className="mb-4 text-sm text-slate-500">مدارک موردنیاز را انتخاب و جداگانه بارگذاری کن.</p>
       <div className="space-y-4">{[{ key: "license", label: "مجوز فعالیت" }, { key: "identity", label: "مدرک هویتی / مالکیت" }].map(doc => <div key={doc.key} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 p-4"><div><b className="text-sm">{doc.label}</b><p className="mt-1 text-xs text-slate-500">{query.data?.documents.filter(d => d.doc_type === doc.key).length ? "مدرک بارگذاری شده است" : "هنوز مدرکی ثبت نشده"}</p></div><div className="flex flex-wrap items-center gap-2"><input type="file" accept=".pdf,.jpg,.jpeg,.png" disabled={!canEdit || uploading} onChange={e => setDocuments(s => ({ ...s, [doc.key]: e.target.files?.[0] || null }))} className="max-w-[210px] text-xs"/><Button size="sm" disabled={!canEdit || !documents[doc.key] || uploading} onClick={() => upload(doc.key)}>بارگذاری</Button></div></div>)}</div>
