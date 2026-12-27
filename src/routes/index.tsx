@@ -11,6 +11,7 @@ import RegisterPage from "../features/auth/RegisterPage";
 import ProfilePage from "../features/auth/ProfilePage";
 import PetsListPage from "../features/pets/PetsListPage";
 import PetFormPage from "../features/pets/PetFormPage";
+import OwnerDashboardPage from "../features/pets/OwnerDashboardPage";
 import MyReservationsPage from "../features/reservations/MyReservationsPage";
 import CreateReservationPage from "../features/reservations/CreateReservationPage";
 import PayPage from "../features/reservations/PayPage";
@@ -42,7 +43,7 @@ function DashboardHome() {
   const { user } = useAuth();
   if (user?.role === "center_admin") return <CenterDashboardPage />;
   if (user?.role === "system_admin") return <PendingCentersPage />;
-  return <div className="rounded-2xl bg-white p-8"><h1 className="text-2xl font-black">به پتینو خوش آمدی 🐾</h1><p className="mt-3 text-slate-500">از اینجا می‌تونی حیوانات خانگی، رزروها و اطلاعات حسابت رو مدیریت کنی.</p><div className="mt-6 flex flex-wrap gap-3"><Link className="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white" to="/centers">پیدا کردن مرکز خدماتی</Link><Link className="rounded-xl bg-emerald-50 px-5 py-3 text-sm font-bold text-emerald-800" to="/dashboard/pets">مدیریت حیوانات</Link></div></div>;
+  return <OwnerDashboardPage />;
 }
 function DashboardReservations() {
   const { user } = useAuth();
