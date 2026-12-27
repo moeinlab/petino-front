@@ -5,6 +5,7 @@ import { adminApi } from "../../api/admin";
 import type { AdminCenter } from "../../types";
 import { Badge, Button, Card, EmptyState, Input, Pagination, SectionTitle, Select, ConfirmDialog, Textarea, Modal } from "../../components/ui";
 import { useToast } from "../../hooks/useToast";
+import { getMediaUrl } from "../../lib/center-images";
 
 const LIMIT = 12;
 const statusLabel: Record<string, string> = { draft: "پیش‌نویس", pending_review: "در انتظار بررسی", approved: "تأییدشده", rejected: "ردشده", suspended: "تعلیق‌شده" };
@@ -22,12 +23,12 @@ export default function AdminCentersListPage() {
     <Modal open={!!detail || loadingDetail} onClose={() => setDetail(null)} title="جزئیات کامل مرکز">
       <div className="max-h-[65vh] space-y-4 overflow-y-auto">
         {loadingDetail ? <p className="py-8 text-center text-slate-500">در حال دریافت اطلاعات…</p> : detail ? <>
-          {detail.photo_url && <img src={detail.photo_url.startsWith("http") ? detail.photo_url : `${import.meta.env.VITE_API_URL?.replace(/\\/$/, "") ?? ""}${detail.photo_url}`} alt={detail.name} className="h-40 w-full rounded-xl object-cover" />}
+          {detail.photo_url && <img src={getMediaUrl(detail.photo_url)} alt={detail.name} className="h-40 w-full rounded-xl object-cover" />}
           <div className="grid gap-2 text-sm sm:grid-cols-2"><p><b>مرکز:</b> {detail.name}</p><p><b>نوع:</b> {detail.type}</p><p><b>شهر:</b> {detail.city}</p><p><b>تلفن:</b> {detail.phone}</p><p className="sm:col-span-2"><b>نشانی:</b> {detail.address_text}</p></div>
           <p className="whitespace-pre-wrap text-sm leading-7 text-slate-600">{detail.description}</p>
           <section className="rounded-xl bg-slate-50 p-3"><b>پروفایل مدیر مرکز</b><div className="mt-2 grid gap-2 text-sm sm:grid-cols-2"><p>نام: {detail.owner.full_name}</p><p>نام کاربری: {detail.owner.username}</p><p>ایمیل: {detail.owner.email}</p><p>تلفن: {detail.owner.phone || "—"}</p></div></section>
           <section><b>خدمات ({detail.services.length})</b><div className="mt-2 space-y-2">{detail.services.map(service => <div key={service.id} className="rounded-lg border border-slate-100 p-3 text-sm"><div className="flex justify-between gap-2"><b>{service.name}</b><Badge tone={service.is_active ? "green" : "red"}>{service.is_active ? "فعال" : "غیرفعال"}</Badge></div><p className="mt-1 text-slate-500">{service.description}</p><p className="mt-1">قیمت: {service.price.toLocaleString("fa-IR")} تومان</p></div>)}</div></section>
-          <section><b>مدارک</b>{detail.documents.length ? <ul className="mt-2 space-y-1">{detail.documents.map(doc => <li key={doc.id}><a href={doc.file_url.startsWith("http") ? doc.file_url : `${import.meta.env.VITE_API_URL?.replace(/\\/$/, "") ?? ""}${doc.file_url}`} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 underline">{doc.doc_type} · مشاهده فایل</a></li>)}</ul> : <p className="mt-1 text-sm text-slate-500">مدرکی ثبت نشده است.</p>}</section>
+          <section><b>مدارک</b>{detail.documents.length ? <ul className="mt-2 space-y-1">{detail.documents.map(doc => <li key={doc.id}><a href={getMediaUrl(doc.file_url)} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 underline">{doc.doc_type} · مشاهده فایل</a></li>)}</ul> : <p className="mt-1 text-sm text-slate-500">مدرکی ثبت نشده است.</p>}</section>
         </> : null}
       </div>
     </Modal>
