@@ -33,7 +33,7 @@ export const adminApi = {
   // Existing Phase 1 review endpoints (kept intact).
   pendingCenters: (params: { page?: number; limit?: number } = {}) =>
     api.get<Paginated<CenterCard & { status: string }>>("/admin/centers/pending", { params }),
-  getCenter: (id: number) => api.get<CenterAdminCenter>(`/admin/centers/${id}`),
+  getCenter: (id: number) => api.get<AdminCenter>(`/admin/centers/${id}`),
   approveCenter: (id: number) => api.post<{ status: "approved" }>(`/admin/centers/${id}/approve`),
   rejectCenter: (id: number, reason: string) =>
     api.post<{ status: "rejected" }>(`/admin/centers/${id}/reject`, { reason }),
