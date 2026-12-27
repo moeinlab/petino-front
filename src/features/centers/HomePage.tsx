@@ -183,7 +183,7 @@ export default function HomePage() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => (
-            <Link to={\`/centers?type=\${service.type}\`} key={service.title} className="service-card group" style={{ animationDelay: (index * 90) + "ms" }}>
+            <Link to={`/centers?type=${service.type}`} key={service.title} className="service-card group" style={{ animationDelay: (index * 90) + "ms" }}>
               <div className="overflow-hidden rounded-[1.35rem]">
                 <img src={service.image} alt={service.alt} loading="lazy" className="h-48 w-full object-cover transition duration-700 group-hover:scale-105" />
               </div>
