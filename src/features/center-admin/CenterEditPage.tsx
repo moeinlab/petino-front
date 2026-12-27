@@ -17,6 +17,7 @@ export default function CenterEditPage() {
   const [uploading, setUploading] = useState(false);
   const [centerPhoto, setCenterPhoto] = useState<File | null>(null);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [removingPhoto, setRemovingPhoto] = useState(false);
   useEffect(() => {
     if (query.data) {
       setForm({ type: query.data.type, name: query.data.name, description: query.data.description, phone: query.data.phone, address_text: query.data.address_text, city: query.data.city });
@@ -38,6 +39,19 @@ export default function CenterEditPage() {
       toast.show("بارگذاری تصویر مرکز انجام نشد.", "error");
     } finally {
       setUploadingPhoto(false);
+    }
+  };
+  const removeCenterPhoto = async () => {
+    if (!query.data?.photo_url || !window.confirm("تصویر اصلی مرکز حذف شود؟")) return;
+    setRemovingPhoto(true);
+    try {
+      await centerAdminApi.deleteCenterPhoto();
+      await qc.invalidateQueries({ queryKey: ["my-center"] });
+      toast.show("تصویر مرکز حذف شد.", "success");
+    } catch {
+      toast.show("حذف تصویر مرکز انجام نشد.", "error");
+    } finally {
+      setRemovingPhoto(false);
     }
   };
   const submitReview = async () => { try { await centerAdminApi.submit(); await qc.invalidateQueries({ queryKey: ["my-center"] }); toast.show("درخواست بررسی برای مرکز ثبت شد.", "success"); } catch { toast.show("ارسال درخواست بررسی انجام نشد. ابتدا اطلاعات و مدارک لازم را تکمیل کن.", "error"); } };
@@ -65,6 +79,7 @@ export default function CenterEditPage() {
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingPhoto} onChange={e => setCenterPhoto(e.target.files?.[0] ?? null)} className="max-w-full text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-[#edf3e9] file:px-3 file:py-2 file:font-semibold file:text-[#456747]" />
           <Button type="button" disabled={!centerPhoto || uploadingPhoto} loading={uploadingPhoto} onClick={uploadCenterPhoto}>بارگذاری تصویر مرکز</Button>
+          {query.data.photo_url && <Button type="button" size="sm" variant="danger" disabled={removingPhoto || uploadingPhoto} loading={removingPhoto} onClick={removeCenterPhoto}>حذف تصویر</Button>}
         </div>
         {centerPhoto && <p className="mt-2 text-xs text-slate-500">فایل انتخاب‌شده: {centerPhoto.name}</p>}
       </div>}
