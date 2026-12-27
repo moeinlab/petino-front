@@ -27,7 +27,7 @@ import type {
   UserRole,
 } from "../types";
 import type { Paginated } from "../types/common";
-import type { CenterAdminCenter, CenterCard } from "../types";
+import type { CenterCard } from "../types";
 
 export const adminApi = {
   // Existing Phase 1 review endpoints (kept intact).
