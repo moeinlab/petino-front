@@ -78,7 +78,7 @@ export default function CenterEditPage() {
   const hasWorkingDay = (hoursQuery.data?.items ?? []).some(hour => !hour.is_closed && hour.open_time < hour.close_time);
   const documentTypes = new Set((query.data?.documents ?? []).map(document => document.doc_type));
   const hasRequiredDocuments = documentTypes.has("license") && documentTypes.has("identity");
-  const reviewChecksLoaded = !servicesQuery.isLoading && !hoursQuery.isLoading;
+  const reviewChecksLoaded = !servicesQuery.isLoading && !hoursQuery.isLoading && !servicesQuery.isError && !hoursQuery.isError;
   const missingRequirements = [
     ...(!ownerProfileComplete ? ["تکمیل پروفایل شخصی مدیر مرکز (نام، نام کاربری، ایمیل و شماره تماس)"] : []),
     ...(!centerProfileComplete ? ["تکمیل مشخصات مرکز"] : []),
@@ -89,7 +89,7 @@ export default function CenterEditPage() {
   const canSubmitReview = Boolean(query.data && reviewChecksLoaded && missingRequirements.length === 0);
   return <>
     <SectionTitle title="اطلاعات مرکز" description="مشخصات مرکز را ثبت کن، مدارک را بارگذاری کن و برای بررسی ارسال کن." action={query.data && <Badge tone={query.data.status === "approved" ? "green" : query.data.status === "rejected" ? "red" : "yellow"}>{statusText[query.data.status] || query.data.status}</Badge>} />
-    {query.data && query.data.status !== "approved" && <Card className="mb-5 max-w-3xl"><h3 className="font-bold">شرایط ارسال برای بررسی</h3>{servicesQuery.isLoading || hoursQuery.isLoading ? <p className="mt-2 text-sm text-slate-500">در حال بررسی شرایط…</p> : missingRequirements.length ? <ul className="mt-3 list-disc space-y-1 pr-5 text-sm text-rose-700">{missingRequirements.map(item => <li key={item}>{item}</li>)}</ul> : <p className="mt-2 text-sm text-emerald-700">همه شرایط لازم تکمیل شده‌اند و مرکز آماده ارسال است.</p>}</Card>}
+    {query.data && query.data.status !== "approved" && <Card className="mb-5 max-w-3xl"><h3 className="font-bold">شرایط ارسال برای بررسی</h3>{servicesQuery.isLoading || hoursQuery.isLoading ? <p className="mt-2 text-sm text-slate-500">در حال بررسی شرایط…</p> : servicesQuery.isError || hoursQuery.isError ? <p className="mt-2 text-sm text-rose-700">دریافت خدمات یا ساعات کاری ممکن نشد؛ اتصال را بررسی و صفحه را دوباره بارگذاری کن.</p> : missingRequirements.length ? <ul className="mt-3 list-disc space-y-1 pr-5 text-sm text-rose-700">{missingRequirements.map(item => <li key={item}>{item}</li>)}</ul> : <p className="mt-2 text-sm text-emerald-700">همه شرایط لازم تکمیل شده‌اند و مرکز آماده ارسال است.</p>}</Card>}
     <Card className="max-w-3xl">
       {query.data?.rejection_reason && <div className="mb-5 rounded-xl bg-rose-50 p-4 text-sm leading-7 text-rose-700">دلیل رد درخواست: {query.data.rejection_reason}</div>}
       <form className="grid gap-4 sm:grid-cols-2" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
