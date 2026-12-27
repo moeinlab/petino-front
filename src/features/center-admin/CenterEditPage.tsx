@@ -77,8 +77,8 @@ export default function CenterEditPage() {
         <p className="mt-1 text-sm text-slate-500">این تصویر در فهرست مراکز و بالای صفحه معرفی مرکز نمایش داده می‌شود. فرمت‌های JPG، PNG و WebP تا ۵ مگابایت پشتیبانی می‌شوند.</p>
         {query.data.photo_url && <img src={getMediaUrl(query.data.photo_url)} alt="تصویر فعلی مرکز" className="mt-4 h-48 w-full max-w-md rounded-2xl object-cover" />}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingPhoto} onChange={e => setCenterPhoto(e.target.files?.[0] ?? null)} className="max-w-full text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-[#edf3e9] file:px-3 file:py-2 file:font-semibold file:text-[#456747]" />
-          <Button type="button" disabled={!centerPhoto || uploadingPhoto} loading={uploadingPhoto} onClick={uploadCenterPhoto}>بارگذاری تصویر مرکز</Button>
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingPhoto || removingPhoto} onChange={e => setCenterPhoto(e.target.files?.[0] ?? null)} className="max-w-full text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-[#edf3e9] file:px-3 file:py-2 file:font-semibold file:text-[#456747]" />
+          <Button type="button" disabled={!centerPhoto || uploadingPhoto || removingPhoto} loading={uploadingPhoto} onClick={uploadCenterPhoto}>بارگذاری تصویر مرکز</Button>
           {query.data.photo_url && <Button type="button" size="sm" variant="danger" disabled={removingPhoto || uploadingPhoto} loading={removingPhoto} onClick={removeCenterPhoto}>حذف تصویر</Button>}
         </div>
         {centerPhoto && <p className="mt-2 text-xs text-slate-500">فایل انتخاب‌شده: {centerPhoto.name}</p>}
