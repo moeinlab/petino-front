@@ -23,6 +23,7 @@ import WorkingHoursPage from "../features/center-admin/WorkingHoursPage";
 import CenterReservationsPage from "../features/center-admin/ReservationsPage";
 import DailyCapacitiesPage from "../features/center-admin/DailyCapacitiesPage";
 import BlockedSlotsPage from "../features/center-admin/BlockedSlotsPage";
+import CenterAdminHelpPage from "../features/center-admin/HelpPage";
 import NotificationsPage from "../features/notifications/NotificationsPage";
 import PendingCentersPage from "../features/admin/PendingCentersPage";
 import AdminDashboardPage from "../features/admin/DashboardPage";
@@ -95,6 +96,7 @@ export const router = createBrowserRouter([
     { path: "center", element: <ProtectedRoute role="center_admin"><CenterEditPage /></ProtectedRoute> },
     { path: "hours", element: <ProtectedRoute role="center_admin"><WorkingHoursPage /></ProtectedRoute> },
     { path: "blocked-slots", element: <ProtectedRoute role="center_admin"><BlockedSlotsPage /></ProtectedRoute> },
+    { path: "help", element: <ProtectedRoute role="center_admin"><CenterAdminHelpPage /></ProtectedRoute> },
     { path: "daily-capacities", element: <ProtectedRoute role="center_admin"><DailyCapacitiesPage /></ProtectedRoute> },
 
     // System-admin workspace.
