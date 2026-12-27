@@ -17,5 +17,11 @@ export const authApi = {
   logout: () => api.post<void>("/auth/logout"),
   getMe: () => api.get<User>("/auth/me"),
   updateMe: (payload: UpdateMeRequest) => api.patch<User>("/auth/me", payload),
+  uploadPhoto: (file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return api.post<User>("/auth/me/photo", form, { headers: { "Content-Type": "multipart/form-data" } });
+  },
+  deletePhoto: () => api.delete<User>("/auth/me/photo"),
   changePassword: (payload: ChangePasswordRequest) => api.post<void>("/auth/change-password", payload),
 };
