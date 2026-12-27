@@ -11,6 +11,7 @@ export interface Pet {
   weight_kg: number | null;
   photo_url: string | null;
   notes: string | null;
+  is_deleted: boolean;
 }
 
 export interface PetRequest {
