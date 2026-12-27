@@ -82,12 +82,14 @@ export default function HomePage() {
               تمام خدمات مورد نیاز حیوان خانگی‌ات، از دامپزشکی تا پانسیون، در یک مکان. مرکز مناسب رو پیدا کن و با خیال راحت نوبت بگیر.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#quick-search">
-                <Button size="lg" className="!rounded-2xl !bg-[#315b40] !px-7 !py-4 shadow-lg shadow-[#315b40]/15 hover:!-translate-y-0.5">
-                  پیدا کردن مرکز
-                  <span aria-hidden="true">←</span>
-                </Button>
-              </a>
+              <Button
+                size="lg"
+                onClick={() => document.getElementById("quick-search")?.scrollIntoView({ behavior: "smooth" })}
+                className="!rounded-2xl !bg-[#315b40] !px-7 !py-4 shadow-lg shadow-[#315b40]/15 hover:!-translate-y-0.5"
+              >
+                پیدا کردن مرکز
+                <span aria-hidden="true">←</span>
+              </Button>
               <a href="#how-it-works" className="inline-flex items-center gap-2 rounded-2xl border border-[#dce4d8] bg-white/70 px-6 py-4 text-sm font-bold text-[#3d5945] transition hover:border-[#9db39a] hover:bg-white">
                 چطور کار می‌کنه؟
                 <span aria-hidden="true">↓</span>
@@ -113,7 +115,7 @@ export default function HomePage() {
                 <img
                   src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1400&q=90"
                   alt="سگ گلدن رتریور در فضای باز"
-                  fetchPriority="high"
+                  loading="eager"
                   className="h-[350px] w-full object-cover sm:h-[470px] lg:h-[520px]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1f3528]/50 via-transparent to-transparent" />
