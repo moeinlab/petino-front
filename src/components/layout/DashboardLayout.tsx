@@ -3,6 +3,7 @@ import { useAuth } from "../../features/auth/AuthContext";
 import { Button } from "../ui";
 import { useQuery } from "@tanstack/react-query";
 import { notificationsApi } from "../../api/notifications";
+import { getMediaUrl } from "../../lib/center-images";
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
@@ -52,7 +53,7 @@ export default function DashboardLayout() {
       <Button variant="ghost" onClick={logout} className="mt-6 w-full">خروج از حساب</Button>
     </aside>
     <div className="min-w-0 flex-1">
-      <header className="flex h-16 items-center justify-between border-b border-slate-100 bg-white px-5 md:px-8"><div className="font-bold text-slate-800">پنل مدیریت پتینو</div><div className="flex items-center gap-3"><span className="hidden text-sm text-slate-500 sm:block">{user?.full_name}</span><button onClick={() => nav("/dashboard/profile")} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-emerald-100 font-bold text-emerald-800">{user?.photo_url ? <img src={user.photo_url.startsWith("http") ? user.photo_url : `${(import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1").replace(/\\/api\\/v1$/, "")}${user.photo_url}`} alt={user.full_name} className="h-full w-full object-cover" /> : user?.full_name?.[0] || "پ"}</button></div></header>
+      <header className="flex h-16 items-center justify-between border-b border-slate-100 bg-white px-5 md:px-8"><div className="font-bold text-slate-800">پنل مدیریت پتینو</div><div className="flex items-center gap-3"><span className="hidden text-sm text-slate-500 sm:block">{user?.full_name}</span><button onClick={() => nav("/dashboard/profile")} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-emerald-100 font-bold text-emerald-800">{user?.photo_url ? <img src={getMediaUrl(user.photo_url)} alt={user.full_name} className="h-full w-full object-cover" /> : user?.full_name?.[0] || "پ"}</button></div></header>
       <main className="container-page py-8"><div className="mb-5 flex gap-2 overflow-x-auto md:hidden">{links.map((link) => <NavLink key={link.to} to={link.to} end={link.to === "/dashboard"} className={({ isActive }) => `whitespace-nowrap rounded-xl px-3 py-2 text-xs ${isActive ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`}>{link.label}</NavLink>)}</div><Outlet /></main>
     </div>
   </div>;
